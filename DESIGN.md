@@ -1,53 +1,39 @@
-# Jumex Public Front Door Design System
+# Jumex AI Public Front Door
 
-## 0. Research Log
-- Embedded refs: existing Jumex placeholder + Mountain View Terraces tokens and structure → preserved the approved Playfair Display / Inter, ivory / forest / brass language.
-- Lazyweb: skipped — the user supplied a concrete approved reference and copy direction.
-- Imagen drafts: skipped — the user requested a typographic, no-image page.
+## 0. Direction
+Dark, technical, sovereign. The page evolves the original Jumex fleet voice — a terminal connected to a living machine room — into a restrained, premium interface. The memorable moment is the hero's command-line status line resolving into a cyan-to-green signal across a deep grid.
 
-## 1. Atmosphere & Identity
-Quiet infrastructure with the composure of a private residence and the capability of a fibre-connected machine room. The signature is a brass registration line and circular J mark set against a deep forest hero, then carried into warm paper-like content surfaces.
+## 1. Tokens
+| Role | Token | Value | Usage |
+|---|---|---|---|
+| Deep surface | `--ink-950` | `#0a0a0f` | Page and hero background |
+| Panel | `--ink-900` | `#12121a` | Cards and roster surfaces |
+| Raised panel | `--ink-850` | `#16161f` | Deployment card and contact band |
+| Border | `--line` / `--line-strong` | `#222` / `#2a2a33` | Hairlines and focus states |
+| Primary text | `--text` | `#e0e0e0` | Headings and essential copy |
+| Secondary text | `--muted` / `--dim` | `#999` / `#888` | Supporting copy and metadata |
+| Signal | `--cyan` / `--green` | `#00d9ff` / `#00ff88` | Links, status, rules, key words |
+| Accent | `--signal` | `linear-gradient(110deg, #00d9ff, #00ff88)` | Wordmark and selected display text only |
 
-## 2. Color
-| Role | Token | Light | Dark | Usage |
-|---|---|---|---|---|
-| Surface | --surface-primary | #f7f4ee | #1c211d | Page background |
-| Secondary | --surface-secondary | #eee9df | #252c26 | About and footer bands |
-| Elevated | --surface-elevated | #fffcf7 | #303a31 | Proof card |
-| Forest | --forest | #1f3d2b | #9ab99d | Hero and primary actions |
-| Forest deep | --forest-deep | #162b1f | #112017 | Hero surround and dark surfaces |
-| Text | --text-primary | #2d2a25 | #f2eee5 | Body and headings |
-| Secondary text | --text-secondary | #655f55 | #c8c1b3 | Supporting copy |
-| Brass | --brass | #b08d57 | #c9a86d | Brand accent and rules |
-| Border | --border | #d8d0c2 | #4a554a | Dividers and cards |
+## 2. Typography
+- Display: Space Grotesk, 600–700, tight tracking; fallback `system-ui, sans-serif`.
+- Body: Inter, 400–600; fallback `system-ui, sans-serif`.
+- Technical: JetBrains Mono, 400–600; fallback `'Courier New', monospace`.
+- Scale: 12px labels, 14–16px body, 18–22px lead, 48–88px hero display, 32–56px section display.
 
-## 3. Typography
-- Display and section headings: Playfair Display, 500–600, clamp-based scale.
-- Body and navigation: Inter, 400–600. Overlines use 11–12px with positive tracking.
+## 3. Layout & Motif
+- 4px base grid; max content width 1160px; responsive gutters 20–32px.
+- Subtle CSS grid/scanline texture stays behind content; no imagery or external assets.
+- Mono eyebrows, square terminal mark, thin signal rules, status dots, and explicit system metadata establish the fleet-ops language.
+- Panels use tonal elevation and 1px borders, not rounded consumer-SaaS cards. Radius: 2px small controls, 4px panels.
 
-## 4. Spacing & Layout
-4px base unit; tokens run from --space-1 (4px) through --space-24 (96px). Content max-width is 1180px with 20px mobile gutters. Editorial split layouts use a 5/7 grid on desktop and one column below 760px.
+## 4. Primitives & States
+- **Header / brand mark:** semantic header, bracketed `J` terminal glyph, anchor nav; hover and focus-visible states.
+- **Status line:** mono eyebrow with green live dot; pulse communicates live status and stops under reduced motion.
+- **Stat strip:** four equal metadata cells with labels and values; collapses to two columns on small screens.
+- **Agent roster:** five rows with mono agent name, status dot, and role; hover signal line only.
+- **Deployment card:** bordered panel with technical label, proof copy, and external CTA; hover uses transform only.
+- **Contact band / footer:** high-contrast terminal call to action and privacy statement.
 
-## 5. Components
-### Site header
-- Structure: semantic header, brand link, primary nav, theme button.
-- States: hover, active, focus-visible; theme button reflects pressed state.
-- Accessibility: skip link, named nav, 44px-ish touch targets, visible focus.
-
-### Editorial section
-- Structure: section label, heading, body copy, optional grid.
-- Spacing: --space-16 to --space-24; asymmetric lead column for rhythm.
-
-### Proof card
-- Structure: article with overline, title, copy, external CTA.
-- Surface: --surface-elevated, 1px --border, warm --shadow.
-- States: hover lifts via transform; CTA has hover and active feedback.
-
-## 6. Motion & Interaction
-Standard transitions use 220ms ease-out; hero entry uses 700ms cubic-bezier(.16,1,.3,1). Only opacity and transform animate. Reduced motion disables entry and smooth scrolling.
-
-## 7. Depth & Surface
-Mixed: brass hairlines define the architecture; warm tinted shadows elevate the proof card; CSS radial gradients add restrained atmospheric depth to the hero without images.
-
-## 8. Accessibility Constraints & Accepted Debt
-WCAG 2.2 AA target, visible focus, keyboard navigation, semantic landmarks, and reduced-motion support. No accepted accessibility debt.
+## 5. Accessibility & Motion
+WCAG 2.2 AA target. Skip link, landmarks, one `main`, named nav, semantic headings, keyboard-visible cyan focus outline, touch-safe links, and no information conveyed by color alone. `prefers-reduced-motion` removes pulse, reveal, smooth scrolling, and hover transforms. No theme toggle: dark is the identity.
