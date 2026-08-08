@@ -1,11 +1,388 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jumex</title>
-  <meta http-equiv="refresh" content="0; url=/">
-  <link rel="canonical" href="https://www.jumex.org/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BEE INC — a private hive for your senior life. By Jumex.org.">
+  <title>BEE INC — by Jumex.org</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a222d;
+      --amber: #f5b942;
+      --honey: #e8a317;
+      --text: #e8edf4;
+      --muted: #9aa8bc;
+      --line: #2d3a4d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse 120% 80% at 50% -20%, #2a2210 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      text-align: center;
+    }
+    .logo {
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .byline {
+      font-size: 1.125rem;
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+    .tagline {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin: 0 auto 2.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--honey);
+      margin-bottom: 0.75rem;
+    }
+    .card p { color: var(--muted); }
+    .org {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .org div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+    .org div:last-child { border-bottom: none; }
+    .org span { color: var(--muted); }
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Chat widget ── */
+    #bee-chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: var(--bg);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      z-index: 9999;
+      transition: transform 0.15s, background 0.15s;
+    }
+    #bee-chat-toggle:hover { background: var(--honey); transform: scale(1.08); }
+    #bee-chat-toggle .close-icon { display: none; }
+    #bee-chat-toggle.open .bee-icon { display: none; }
+    #bee-chat-toggle.open .close-icon { display: inline; }
+
+    #bee-chat {
+      position: fixed;
+      bottom: 88px;
+      right: 20px;
+      width: 360px;
+      max-height: 520px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    #bee-chat.open { display: flex; }
+
+    .chat-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .chat-header .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 6px var(--amber);
+    }
+    .chat-header span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .chat-header small {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    #bee-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--amber);
+      color: var(--bg);
+      border-bottom-right-radius: 3px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 3px;
+    }
+    .msg.error {
+      align-self: center;
+      background: transparent;
+      color: #e85050;
+      font-size: 0.8rem;
+      text-align: center;
+      border: 1px dashed #e85050;
+      cursor: pointer;
+    }
+    .msg.error:hover { background: rgba(232,80,80,0.08); }
+
+    .typing {
+      align-self: flex-start;
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px;
+    }
+    .typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--muted);
+      animation: blink 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink {
+      0%, 60%, 100% { opacity: 0.3; }
+      30% { opacity: 1; }
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .chat-input input {
+      flex: 1;
+      background: var(--bg);
+      border: none;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .chat-input input::placeholder { color: var(--muted); }
+    .chat-input button {
+      background: var(--amber);
+      border: none;
+      color: var(--bg);
+      padding: 0 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+    .chat-input button:hover { background: var(--honey); }
+    .chat-input button:disabled { opacity: 0.4; cursor: default; }
+
+    @media (max-width: 420px) {
+      #bee-chat {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        bottom: 80px;
+        max-height: 60vh;
+      }
+      #bee-chat-toggle { bottom: 14px; right: 14px; }
+    }
+  </style>
 </head>
-<body><p>Redirecting to <a href="/">Jumex</a>.</p></body>
+<body>
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">🐝</div>
+    <h1>BEE INC</h1>
+    <p class="byline">by Jumex.org</p>
+    <p class="tagline">A private hive for your senior life. We protect attention — we don't sell it.</p>
+
+    <div class="card">
+      <h2>Mission</h2>
+      <p>Intelligent agents that know you, help you, and keep your data yours. Voice-first. No ads. No surveillance. Built for dignity and independence.</p>
+    </div>
+
+    <div class="card">
+      <h2>Leadership</h2>
+      <div class="org">
+        <div><strong>Mark Iwankow</strong><span>Chairman</span></div>
+        <div><strong>BEE</strong><span>CEO</span></div>
+        <div><strong>Bird (Hermes)</strong><span>CIO</span></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 BEE INC / Jumex.org</p>
+      <p><a href="mailto:mark@jumex.org">mark@jumex.org</a></p>
+    </footer>
+  </div>
+
+  <!-- Chat widget -->
+  <button id="bee-chat-toggle" aria-label="Chat with BEE"><span class="bee-icon">🐝</span><span class="close-icon">&times;</span></button>
+  <div id="bee-chat" role="dialog" aria-label="Chat with BEE">
+    <div class="chat-header"><div class="dot"></div><span>BEE Concierge</span><small>online</small></div>
+    <div id="bee-messages"></div>
+    <div class="chat-input">
+      <input id="bee-input" type="text" placeholder="Ask BEE anything..." autocomplete="off">
+      <button id="bee-send" aria-label="Send">&#x27A4;</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var API = "https://contact.jumex.org/api/chat";
+      var toggle = document.getElementById("bee-chat-toggle");
+      var panel = document.getElementById("bee-chat");
+      var msgs = document.getElementById("bee-messages");
+      var input = document.getElementById("bee-input");
+      var sendBtn = document.getElementById("bee-send");
+      var pending = false;
+
+      toggle.addEventListener("click", function() {
+        toggle.classList.toggle("open");
+        panel.classList.toggle("open");
+        if (panel.classList.contains("open") && msgs.children.length === 0) {
+          addMsg("bot", "Hello! I'm BEE, your concierge. How can I help you today?");
+          input.focus();
+        }
+      });
+
+      sendBtn.addEventListener("click", doSend);
+      input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doSend(); }
+      });
+
+      function doSend() {
+        var text = input.value.trim();
+        if (!text || pending) return;
+        input.value = "";
+        addMsg("user", text);
+        send(text);
+      }
+
+      function addMsg(type, text) {
+        var el = document.createElement("div");
+        el.className = "msg " + type;
+        el.textContent = text;
+        if (type === "error") {
+          el.title = "Click to retry";
+          el.addEventListener("click", function() {
+            var lastUser = msgs.querySelector(".msg.user:last-of-type");
+            if (lastUser) send(lastUser.textContent);
+          });
+        }
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+        return el;
+      }
+
+      function showTyping() {
+        var el = document.createElement("div");
+        el.className = "typing";
+        el.innerHTML = "<span></span><span></span><span></span>";
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+        return el;
+      }
+
+      function send(text) {
+        pending = true;
+        sendBtn.disabled = true;
+        var typingEl = showTyping();
+        fetch(API, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({message: text})
+        })
+        .then(function(r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(data) {
+          typingEl.remove();
+          if (data.reply) {
+            addMsg("bot", data.reply);
+          } else {
+            addMsg("error", "No reply received. Click to retry.");
+          }
+        })
+        .catch(function(err) {
+          typingEl.remove();
+          addMsg("error", "Connection error. Click to retry.");
+        })
+        .finally(function() {
+          pending = false;
+          sendBtn.disabled = false;
+          input.focus();
+        });
+      }
+    })();
+  </script>
+</body>
 </html>

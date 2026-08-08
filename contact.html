@@ -88,10 +88,12 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     const data=new FormData(form);
+    const text=[data.get('name'),data.get('email'),data.get('subject'),data.get('message')].filter(Boolean).join('\n');
     fetch('https://contact.jumex.org/api/ingest/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      name:data.get('name')||'',subject:data.get('subject')||'',message:data.get('message')||''})})
+      text:text,source:'jumex-web-contact',priority:'low',
+      name:data.get('name')||'',email:data.get('email')||'',message:data.get('message')||''})})
       .then(r=>r.json()).then(d=>{
-        if(d.ok){status.textContent='message recorded — we will reply shortly.';form.reset();}
+        if(d.success){status.textContent='message recorded — we will reply shortly.';form.reset();}
         else{status.textContent='could not record — try the email channel above.';}
       }).catch(()=>{status.textContent='could not record — try the email channel above.';});
   });
