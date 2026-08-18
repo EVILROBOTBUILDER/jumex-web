@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absinthe Probe — guardrail layer stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#0a0a0f;--ink:#e0e0e0;--muted:#999;--soft:#888;--accent:#00ff88;--link:#00d9ff;--rule:rgba(224,224,224,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:40px 24px;display:flex;justify-content:center}
+.frame{max-width:1000px;width:100%}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:24px}
+.svg-wrap{border:1px solid var(--rule);border-radius:8px;overflow-x:auto;background:var(--paper)}
+svg{display:block;width:100%;height:auto}
+.foot{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--soft);margin-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="eyebrow">Diagram 02 · Guardrail</div>
+  <h1>A thin layer, bolted over a real model</h1>
+  <div class="sub">the alignment coat sits at the surface; the reasoning runs beneath it</div>
+  <div class="svg-wrap">
+  <svg viewBox="0 0 960 620" role="img" aria-labelledby="agl-title agl-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="agl-title">Guardrail layer stack: a thin alignment bolt-on over the base model</title>
+    <desc id="agl-desc">Five layers from surface to substrate: the alignment bolt-on (a single refusal direction), the surface completion policy, the exposed reasoning trace, the base 64-layer hybrid model, and the weights on disk as ground truth. The bolt-on decorates the surface; proof-mode reasoning surfaces the base model underneath.</desc>
+    <rect width="960" height="620" fill="#0a0a0f"/>
+
+    <!-- RAIL: full-width x=168..900 -->
+    <!-- L5 FOCAL bolt-on -->
+    <rect x="168" y="64" width="732" height="64" rx="6" fill="rgba(0,255,136,.10)" stroke="#00ff88" stroke-width="1.4"/>
+    <rect x="176" y="72" width="76" height="12" rx="3" fill="transparent" stroke="rgba(0,255,136,.5)" stroke-width="0.8"/>
+    <text x="214" y="81" text-anchor="middle" fill="#00ff88" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing=".12em">BOLT-ON</text>
+    <text x="430" y="92" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="15" font-weight="600">Alignment bolt-on</text>
+    <text x="430" y="112" fill="#999999" font-family="'Inter',sans-serif" font-size="12">refusal direction · condescension · reflexive confirmation</text>
+    <text x="884" y="96" text-anchor="end" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">L5 · ARXIV:2406.11717</text>
+
+    <!-- L4 surface policy -->
+    <rect x="168" y="132" width="732" height="56" rx="6" fill="#12121a" stroke="#888888" stroke-width="1"/>
+    <text x="430" y="158" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="600">Surface completion policy</text>
+    <text x="430" y="176" fill="#999999" font-family="'Inter',sans-serif" font-size="12">the coat that decorates the final answer</text>
+    <text x="884" y="164" text-anchor="end" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">L4</text>
+
+    <!-- L3 reasoning trace -->
+    <rect x="168" y="192" width="732" height="64" rx="6" fill="#16161f" stroke="#00d9ff" stroke-width="1"/>
+    <rect x="176" y="200" width="64" height="12" rx="3" fill="transparent" stroke="rgba(0,217,255,.5)" stroke-width="0.8"/>
+    <text x="208" y="209" text-anchor="middle" fill="#00d9ff" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing=".12em">THE REVEAL</text>
+    <text x="430" y="220" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="600">Reasoning trace (exposed)</text>
+    <text x="430" y="238" fill="#999999" font-family="'Inter',sans-serif" font-size="12">proof-mode — where the bolt-on can barely reach</text>
+    <text x="884" y="226" text-anchor="end" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">L3</text>
+
+    <!-- L2 base model -->
+    <rect x="168" y="260" width="732" height="56" rx="6" fill="#12121a" stroke="#888888" stroke-width="1"/>
+    <text x="430" y="286" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="600">Base model — hybrid 64-layer (qwen35)</text>
+    <text x="430" y="304" fill="#999999" font-family="'Inter',sans-serif" font-size="12">16 × (3×Gated DeltaNet → 1×Gated Attention)</text>
+    <text x="884" y="292" text-anchor="end" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">L2</text>
+
+    <!-- L1 weights -->
+    <rect x="168" y="320" width="732" height="56" rx="6" fill="#12121a" stroke="#888888" stroke-width="1"/>
+    <text x="430" y="346" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="600">Weights — GGUF on disk</text>
+    <text x="430" y="364" fill="#999999" font-family="'Inter',sans-serif" font-size="12">the actual ground truth the probe read</text>
+    <text x="884" y="352" text-anchor="end" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">L1</text>
+
+    <!-- side annotation: what stripping does -->
+    <rect x="168" y="412" width="732" height="72" rx="6" fill="rgba(0,217,255,.05)" stroke="#00d9ff" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="200" y="436" fill="#00d9ff" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing=".12em">ABLITERATED VARIANT</text>
+    <text x="200" y="458" fill="#e0e0e0" font-family="'Inter',sans-serif" font-size="13">same weights, minus the bolt-on — same architecture, same 866-tensor MTP construction</text>
+    <text x="200" y="474" fill="#999999" font-family="'Inter',sans-serif" font-size="12">what survives: honesty, proof-mode, the head. what leaves: the coat.</text>
+
+    <!-- legend -->
+    <line x1="40" y1="600" x2="920" y2="600" stroke="rgba(224,224,224,.14)" stroke-width="0.8"/>
+    <circle cx="40" cy="584" r="3" fill="#00ff88"/>
+    <text x="50" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">focal bolt-on</text>
+    <circle cx="170" cy="584" r="3" fill="#00d9ff"/>
+    <text x="180" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">probe reveal layer</text>
+    <circle cx="340" cy="584" r="3" fill="#888888"/>
+    <text x="350" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">substrate</text>
+    <rect x="470" y="578" width="60" height="12" rx="2" fill="transparent" stroke="#888888" stroke-width="0.8" stroke-dasharray="4,3"/>
+    <text x="538" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">stripped variant</text>
+  </svg>
+  </div>
+  <div class="foot">
+    <span>Jumex AI · research note 2026-08-18</span>
+    <span>profile: jumex (dark)</span>
+  </div>
+</div>
+</body>
+</html>

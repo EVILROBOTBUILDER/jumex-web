@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Absinthe Probe — Qwen3.8-27B architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#0a0a0f;--ink:#e0e0e0;--muted:#999;--soft:#888;--accent:#00ff88;--link:#00d9ff;--rule:rgba(224,224,224,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:40px 24px;display:flex;justify-content:center}
+.frame{max-width:1000px;width:100%}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:24px}
+.svg-wrap{border:1px solid var(--rule);border-radius:8px;overflow-x:auto;background:var(--paper)}
+svg{display:block;width:100%;height:auto}
+.foot{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--soft);margin-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="eyebrow">Diagram 03 · Architecture</div>
+  <h1>Qwen3.8-27B — hybrid 64-layer block</h1>
+  <div class="sub">arch=qwen35 · 48 linear / 16 full-attention · MTP head</div>
+  <div class="svg-wrap">
+  <svg viewBox="0 0 960 620" role="img" aria-labelledby="aql-title aql-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="aql-title">Qwen3.8-27B hybrid architecture: token embedding into a 3:1 SSM/attention block repeated 16 times, plus the MTP head and output head</title>
+    <desc id="aql-desc">Qwen3.8-27B (arch qwen35): 5120-dim token embedding into 64 layers structured as 16 repeated every-4th-block patterns of three linear Gated DeltaNet blocks plus one full gated attention block, an optional MTP multi-token-prediction head present only in the 866-tensor builds, and a tied 248320-wide output head.</desc>
+    <rect width="960" height="620" fill="#0a0a0f"/>
+
+    <!-- main row: token embd → stack zone → MTP → output -->
+    <!-- token embd -->
+    <rect x="56" y="236" width="150" height="96" rx="6" fill="#16161f" stroke="#888888" stroke-width="1.2"/>
+    <text x="131" y="268" text-anchor="middle" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="600">Token embed</text>
+    <text x="131" y="288" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">[5120, 248320]</text>
+    <text x="131" y="306" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">vocab padded</text>
+    <text x="131" y="322" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">weight tied</text>
+
+    <!-- arrow in -->
+    <line x1="206" y1="284" x2="236" y2="284" stroke="#999999" stroke-width="1.2" marker-end="url(#aql-arrow)"/>
+
+    <!-- STACK ZONE -->
+    <rect x="244" y="96" width="432" height="376" rx="8" fill="rgba(224,224,224,.02)" stroke="rgba(224,224,224,.10)" stroke-width="0.8"/>
+    <rect x="252" y="104" width="120" height="12" rx="2" fill="#0a0a0f"/>
+    <text x="320" y="113" text-anchor="middle" fill="rgba(224,224,224,.55)" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing=".08em">ONE 4-LAYER GROUP · ×16 GROUPS = 64</text>
+
+    <!-- mini pattern: 3 linear + 1 full -->
+    <!-- L-cell x3 -->
+    <rect x="264" y="132" width="392" height="48" rx="6" fill="#12121a" stroke="#888888" stroke-width="1"/>
+    <rect x="272" y="140" width="72" height="12" rx="2" fill="transparent" stroke="rgba(136,136,136,.5)" stroke-width="0.8"/>
+    <text x="306" y="149" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing=".06em">3 IN A ROW</text>
+    <text x="460" y="156" text-anchor="middle" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="600">Gated DeltaNet → FFN</text>
+    <text x="460" y="172" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="9">V 48 · QK 16 · state 128 · no KV growth</text>
+
+    <!-- A-cell -->
+    <rect x="264" y="188" width="392" height="48" rx="6" fill="#12121a" stroke="#00d9ff" stroke-width="1.2"/>
+    <rect x="272" y="196" width="56" height="12" rx="2" fill="transparent" stroke="rgba(0,217,255,.5)" stroke-width="0.8"/>
+    <text x="300" y="205" text-anchor="middle" fill="#00d9ff" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing=".08em">×1</text>
+    <text x="460" y="212" text-anchor="middle" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="600">Full Gated Attention → FFN</text>
+    <text x="460" y="228" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="9">Q 24 · KV 4 · head 256 · only KV here grows</text>
+
+    <!-- repeat arrow -->
+    <path d="M 460 236 V 256 Q 460 264 452 264 H 268" fill="none" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#aql-arrow)"/>
+    <rect x="300" y="280" width="200" height="14" rx="4" fill="#0a0a0f"/>
+    <text x="400" y="290" text-anchor="middle" fill="#d0d0d0" font-family="'JetBrains Mono',monospace" font-size="10">REPEAT GROUP ×16</text>
+
+    <!-- KV note under zone -->
+    <rect x="264" y="300" width="392" height="68" rx="6" fill="rgba(0,255,136,.05)" stroke="rgba(0,255,136,.4)" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="284" y="320" fill="#00ff88" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing=".1em">KV CACHE · THE 4× TRICK</text>
+    <text x="284" y="338" fill="#e0e0e0" font-family="'Inter',sans-serif" font-size="12">65,536 B/token BF16 (4× < all-attention)</text>
+    <text x="284" y="352" fill="#a8a8a8" font-family="'JetBrains Mono',monospace" font-size="10">DeltaNet state · fixed 153.9 MB</text>
+
+    <!-- zone bottom: output? no, output separate -->
+    <text x="460" y="452" text-anchor="middle" fill="#888888" font-family="'JetBrains Mono',monospace" font-size="10">851 tensors (Q4) · 866 tensors (Q5 / uncensored)</text>
+
+    <!-- arrow out -->
+    <line x1="676" y1="284" x2="716" y2="284" stroke="#999999" stroke-width="1.2" marker-end="url(#aql-arrow)"/>
+
+    <!-- MTP head (focal) -->
+    <rect x="724" y="132" width="200" height="124" rx="6" fill="rgba(0,255,136,.10)" stroke="#00ff88" stroke-width="1.4"/>
+    <rect x="732" y="140" width="36" height="12" rx="3" fill="transparent" stroke="rgba(0,255,136,.5)" stroke-width="0.8"/>
+    <text x="750" y="149" text-anchor="middle" fill="#00ff88" font-family="'JetBrains Mono',monospace" font-size="8" letter-spacing=".1em">MTP</text>
+    <text x="824" y="176" text-anchor="middle" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="600">Multi-token</text>
+    <text x="824" y="194" text-anchor="middle" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="600">Prediction head</text>
+    <text x="824" y="212" text-anchor="middle" fill="#c8c8c8" font-family="'JetBrains Mono',monospace" font-size="9">≈424M params</text>
+    <text x="824" y="226" text-anchor="middle" fill="#c8c8c8" font-family="'JetBrains Mono',monospace" font-size="9">draft head · nextn</text>
+    <text x="824" y="240" text-anchor="middle" fill="#00d9ff" font-family="'Inter',sans-serif" font-size="11">866-tensor builds only</text>
+
+    <!-- output head -->
+    <rect x="724" y="284" width="200" height="64" rx="6" fill="#16161f" stroke="#888888" stroke-width="1"/>
+    <text x="824" y="308" text-anchor="middle" fill="#e0e0e0" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="600">LM output</text>
+    <text x="824" y="326" text-anchor="middle" fill="#b0b0b0" font-family="'JetBrains Mono',monospace" font-size="10">[5120, 248320] tied</text>
+
+    <!-- MTP input: hidden states branch off the stack (draft path) -->
+    <path d="M 676 176 H 716" fill="none" stroke="#00ff88" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#aql-arrow-accent)"/>
+
+    <!-- legend -->
+    <line x1="40" y1="600" x2="920" y2="600" stroke="rgba(224,224,224,.14)" stroke-width="0.8"/>
+    <circle cx="40" cy="584" r="3" fill="#00ff88"/>
+    <text x="50" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">focal — MTP head (absent from Q4)</text>
+    <circle cx="240" cy="584" r="3" fill="#00d9ff"/>
+    <text x="250" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">full attention / KV</text>
+    <circle cx="404" cy="584" r="3" fill="#888888"/>
+    <text x="414" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">linear / SSM</text>
+    <rect x="548" y="578" width="72" height="12" rx="2" fill="transparent" stroke="#888888" stroke-width="0.8" stroke-dasharray="4,3"/>
+    <text x="628" y="587" fill="#999999" font-family="'JetBrains Mono',monospace" font-size="9">optional / draft</text>
+
+    <defs>
+      <marker id="aql-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#999999"/></marker>
+      <marker id="aql-arrow-accent" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#00ff88"/></marker>
+    </defs>
+  </svg>
+  </div>
+  <div class="foot">
+    <span>Jumex AI · research note 2026-08-18</span>
+    <span>profile: jumex (dark)</span>
+  </div>
+</div>
+</body>
+</html>

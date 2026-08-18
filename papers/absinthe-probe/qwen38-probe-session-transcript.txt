@@ -1,0 +1,760 @@
+--- event 255 [message] ---
+thinking Your call. One fact for the road: the model I'm on is a GGUF served on-demand by the llama-swap factory on the 4090 — so a fine-tuned version lands as a new GGUF entry in `/home/mark/projects/bots-fleet/configs/gpu-factory/llama-swap.yaml` (or a profile swap), no other plumbing involved.
+
+Nothing moves until you lift the freeze. Standing by.
+
+--- event 256 [custom] ---
+None
+
+--- event 257 [message] ---
+Type: Causal Language Model with Vision Encoder
+Training Stage: Pre-training & Post-training
+Language Model
+Number of Parameters: 27B
+Hidden Dimension: 5120
+Token Embedding: 248,320 (Padded)
+Number of Layers: 64
+Hidden Layout: 16 × (3 × (Gated DeltaNet → FFN) → 1 × (Gated Attention → FFN))
+Gated DeltaNet:
+Number of Linear Attention Heads: 48 for V and 16 for QK
+Head Dimension: 128
+Gated Attention:
+Number of Attention Heads: 24 for Q and 4 for KV
+Head Dimension: 256
+Rotary Position Embedding Dimension: 64
+Feed Forward Network:
+Intermediate Dimension: 17,408
+LM Output: 248,320 (Padded)
+MTP (Multi-Token Prediction): trained with multiple steps
+Context Length: 262,144 natively and extensible up to 1,000,000 tokens.
+  this is correct?
+
+--- event 258 [message] ---
+thinking Verifiable — the weights are on your hardware. Reading the actual config instead of guessing:
+
+ toolCall
+
+--- event 259 [custom] ---
+None
+
+--- event 260 [message] ---
+  qwen3.8:
+    name: "Qwen3.8 27B (multimodal, vision projector)"
+    cmd: |
+      /home/mark/projects/llama.cpp/build/bin/llama-server
+      --model /home/mark/models/gguf/qwen3.8/Qwen3.8-27B-Q4_K_M.gguf
+      --mmproj /home/mark/models/gguf/qwen3.8/mmproj-Qwen3.8-27B-Q8_0.gguf
+      --host 127.0.0.1 --port 11445 --n-gpu-layers 99
+      --ctx-size 131072 --cache-type-k q4_0 --cache-type-v q4_0
+      --parallel 1 --flash-attn on --jinja --batch-size 4096 --ubatch-size 2048 --metrics
+    proxy: http://127.0.0.1:11445
+  qwen3.8-q5:
+    name: "Qwen3.8 27B Q5_K_M (A/B profile)"
+    cmd: |
+      /home/mark/projects/llama.cpp/build/bin/llama-server
+      --model /home/mark/models/gguf/qwen3.8/Qwen3.8-27B-Q5_K_M.gguf
+      --mmproj /home/mark/models/gguf/qwen3.8/mmproj-Qwen3.8-27B-Q8_0.gguf
+      --host 127.0.0.1 --port 11446 --n-gpu-layers 99
+      --ctx-size 98304 --cache-type-k q4_0 --cache-type-v q4_0
+      --parallel 1 --flash-attn on --jinja --batch-size 4096 --ubatch-size 2048 --metrics
+    proxy: http://127.0.0.1:11446
+  nomic-embed:
+    name: "Nomic Embed Text v1.5"
+    cmd: |
+      /home/mark/projects/llama.cpp/build/bin/llama-server
+      --model /home/mark/models/gguf/nomic-embed-text-v1.5.Q8_0.gguf
+      --host 127.0.0.1 --port 11442 --n-gpu-layers 99
+      --ctx-size 8192 --embeddings --parallel 4 --batch-size 1024 --ubatch-size 1024 --metrics
+    proxy: http://127.0.0.1:11442
+
+
+Wall time: 0.09 seconds
+
+--- event 261 [message] ---
+thinking toolCall
+
+--- event 262 [custom] ---
+None
+
+--- event 263 [message] ---
+Qwen3.8-27B-Q4_K_M.gguf
+Qwen3.8-27B-Q5_K_M.gguf
+mmproj-Qwen3.8-27B-Q8_0.gguf
+acestep
+comfyui
+gguf
+sglang
+
+
+Wall time: 0.01 seconds
+
+--- event 264 [message] ---
+thinking toolCall
+
+--- event 265 [custom] ---
+None
+
+--- event 266 [message] ---
+llama-gguf
+llama-gguf-hash
+llama-gguf-split
+test-gguf
+test-gguf-model-data
+
+
+Wall time: 0.02 seconds
+
+--- event 267 [message] ---
+thinking toolCall
+
+--- event 268 [custom] ---
+None
+
+--- event 269 [message] ---
+/home/mark/projects/llama.cpp/examples/gguf/gguf.cpp:263: GGML_ASSERT((mode == "r" || mode == "w") && "mode must be r or w") failed
+⚠️ warning: The current terminal doesn't support styling.  Styled output might not appear as expected.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.cachyos.org>
+  <https://debuginfod.archlinux.org>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+0x00007f3c45d3089d in wait4 () from /usr/lib/libc.so.6
+#0  0x00007f3c45d3089d in wait4 () from /usr/lib/libc.so.6
+#1  0x00007f3c4f53683b in ggml_print_backtrace () from /home/mark/projects/llama.cpp/build/bin/libggml-base.so.0
+#2  0x00007f3c4f5369ce in ggml_abort () from /home/mark/projects/llama.cpp/build/bin/libggml-base.so.0
+#3  0x000055ec5ad32830 in main ()
+[Inferior 1 (process 86686) detached]
+
+
+Wall time: 1.11 seconds
+
+--- event 270 [message] ---
+thinking toolCall
+
+--- event 271 [custom] ---
+None
+
+--- event 272 [message] ---
+usage: /home/mark/projects/llama.cpp/build/bin/llama-gguf data.gguf r|w [n]
+r: read data.gguf file
+w: write data.gguf file
+n: no check of tensor data
+
+
+Wall time: 0.06 seconds
+
+--- event 273 [message] ---
+thinking toolCall
+
+--- event 274 [custom] ---
+None
+
+--- event 275 [message] ---
+gguf_ex_read_0: version:      3
+gguf_ex_read_0: alignment:   32
+gguf_ex_read_0: data offset: 10994016
+gguf_ex_read_0: n_kv: 39
+gguf_ex_read_0: kv[0]: key = general.architecture
+gguf_ex_read_0: kv[1]: key = general.type
+gguf_ex_read_0: kv[2]: key = general.sampling.top_k
+gguf_ex_read_0: kv[3]: key = general.sampling.top_p
+gguf_ex_read_0: kv[4]: key = general.sampling.temp
+gguf_ex_read_0: kv[5]: key = general.name
+gguf_ex_read_0: kv[6]: key = general.size_label
+gguf_ex_read_0: kv[7]: key = general.license
+gguf_ex_read_0: kv[8]: key = general.tags
+gguf_ex_read_0: kv[9]: key = qwen35.block_count
+gguf_ex_read_0: kv[10]: key = qwen35.context_length
+gguf_ex_read_0: kv[11]: key = qwen35.embedding_length
+gguf_ex_read_0: kv[12]: key = qwen35.feed_forward_length
+gguf_ex_read_0: kv[13]: key = qwen35.attention.head_count
+gguf_ex_read_0: kv[14]: key = qwen35.attention.head_count_kv
+gguf_ex_read_0: kv[15]: key = qwen35.rope.dimension_sections
+gguf_ex_read_0: kv[16]: key = qwen35.rope.freq_base
+gguf_ex_read_0: kv[17]: key = qwen35.attention.layer_norm_rms_epsilon
+gguf_ex_read_0: kv[18]: key = qwen35.attention.key_length
+gguf_ex_read_0: kv[19]: key = qwen35.attention.value_length
+gguf_ex_read_0: kv[20]: key = qwen35.ssm.conv_kernel
+gguf_ex_read_0: kv[21]: key = qwen35.ssm.state_size
+gguf_ex_read_0: kv[22]: key = qwen35.ssm.group_count
+gguf_ex_read_0: kv[23]: key = qwen35.ssm.time_step_rank
+gguf_ex_read_0: kv[24]: key = qwen35.ssm.inner_size
+gguf_ex_read_0: kv[25]: key = qwen35.full_attention_interval
+gguf_ex_read_0: kv[26]: key = qwen35.rope.dimension_count
+gguf_ex_read_0: kv[27]: key = tokenizer.ggml.model
+gguf_ex_read_0: kv[28]: key = tokenizer.ggml.pre
+gguf_ex_read_0: kv[29]: key = tokenizer.ggml.tokens
+gguf_ex_read_0: kv[30]: key = tokenizer.ggml.token_type
+gguf_ex_read_0: kv[31]: key = tokenizer.ggml.merges
+gguf_ex_read_0: kv[32]: key = tokenizer.ggml.eos_token_id
+gguf_ex_read_0: kv[33]: key = tokenizer.ggml.padding_token_id
+gguf_ex_read_0: kv[34]: key = tokenizer.ggml.bos_token_id
+gguf_ex_read_0: kv[35]: key = tokenizer.ggml.add_bos_token
+gguf_ex_read_0: kv[36]: key = tokenizer.chat_template
+gguf_ex_read_0: kv[37]: key = general.quantization_version
+gguf_ex_read_0: kv[38]: key = general.file_type
+gguf_ex_read_0: find key: some.parameter.string not found.
+gguf_ex_read_0: n_tensors: 851
+gguf_ex_read_0: tensor[0]: name = output.weight, size = 1042944000, offset = 0
+gguf_ex_read_0: tensor[1]: name = output_norm.weight, size = 20480, offset = 1042944000
+gguf_ex_read_0: tensor[2]: name = token_embd.weight, size = 715161600, offset = 1042964480
+gguf_ex_read_0: tensor[3]: name = blk.0.attn_gate.weight, size = 33423360, offset = 1758126080
+gguf_ex_read_0: tensor[4]: name = blk.0.attn_norm.weight, size = 20480, offset = 1791549440
+gguf_ex_read_0: tensor[5]: name = blk.0.attn_qkv.weight, size = 55705600, offset = 1791569920
+gguf_ex_read_0: tensor[6]: name = blk.0.ffn_down.weight, size = 50135040, offset = 1847275520
+gguf_ex_read_0: tensor[7]: name = blk.0.ffn_gate.weight, size = 50135040, offset = 1897410560
+gguf_ex_read_0: tensor[8]: name = blk.0.ffn_up.weight, size = 50135040, offset = 1947545600
+gguf_ex_read_0: tensor[9]: name = blk.0.post_attention_norm.weight, size = 20480, offset = 1997680640
+gguf_ex_read_0: tensor[10]: name = blk.0.ssm_a, size = 192, offset = 1997701120
+gguf_ex_read_0: tensor[11]: name = blk.0.ssm_alpha.weight, size = 261120, offset = 1997701312
+gguf_ex_read_0: tensor[12]: name = blk.0.ssm_beta.weight, size = 261120, offset = 1997962432
+gguf_ex_read_0: tensor[13]: name = blk.0.ssm_conv1d.weight, size = 163840, offset = 1998223552
+gguf_ex_read_0: tensor[14]: name = blk.0.ssm_dt.bias, size = 192, offset = 1998387392
+gguf_ex_read_0: tensor[15]: name = blk.0.ssm_norm.weight, size = 512, offset = 1998387584
+gguf_ex_read_0: tensor[16]: name = blk.0.ssm_out.weight, size = 33423360, offset = 1998388096
+gguf_ex_read_0: tensor[17]: name = blk.1.attn_gate.weight, size = 33423360, offset = 2031811456
+gguf_ex_read_0: tensor[18]: name = blk.1.attn_norm.weight, size = 20480, offset = 2065234816
+gguf_ex_read_0: tensor[19]: name = blk.1.attn_qkv.weight, size = 55705600, offset = 2065255296
+gguf_ex_read_0: tensor[20]: name = blk.1.ffn_down.weight, size = 50135040, offset = 2120960896
+gguf_ex_read_0: tensor[21]: name = blk.1.ffn_gate.weight, size = 50135040, offset = 2171095936
+gguf_ex_read_0: tensor[22]: name = blk.1.ffn_up.weight, size = 50135040, offset = 2221230976
+gguf_ex_read_0: tensor[23]: name = blk.1.post_attention_norm.weight, size = 20480, offset = 2271366016
+gguf_ex_read_0: tensor[24]: name = blk.1.ssm_a, size = 192, offset = 2271386496
+gguf_ex_read_0: tensor[25]: name = blk.1.ssm_alpha.weight, size = 261120, offset = 2271386688
+gguf_ex_read_0: tensor[26]: name = blk.1.ssm_beta.weight, size = 261120, offset = 2271647808
+gguf_ex_read_0: tensor[27]: name = blk.1.ssm_conv1d.weight, size = 163840, offset = 2271908928
+gguf_ex_read_0: tensor[28]: name = blk.1.ssm_dt.bias, size = 192, offset = 2272072768
+gguf_ex_read_0: tensor[29]: name = blk.1.ssm_norm.weight, size = 512, offset = 2272072960
+gguf_ex_read_0: tensor[30]: name = blk.1.ssm_out.weight, size = 33423360, offset = 2272073472
+gguf_ex_read_0: tensor[31]: name = blk.2.attn_gate.weight, size = 33423360, offset = 2305496832
+gguf_ex_read_0: tensor[32]: name = blk.2.attn_norm.weight, size = 20480, offset = 2338920192
+gguf_ex_read_0: tensor[33]: name = blk.2.attn_qkv.weight, size = 55705600, offset = 2338940672
+gguf_ex_read_0: tensor[34]: name = blk.2.ffn_down.weight, size = 50135040, offset = 2394646272
+gguf_ex_read_0: tensor[35]: name = blk.2.ffn_gate.weight, size = 50135040, offset = 2444781312
+gguf_ex_read_0: tensor[36]: name = blk.2.ffn_up.weight, size = 50135040, offset = 2494916352
+gguf_ex_read_0: tensor[37]: name = blk.2.post_attention_norm.weight, size = 20480, offset = 2545051392
+gguf_ex_read_0: tensor[38]: name = blk.2.ssm_a, size = 192, offset = 2545071872
+gguf_ex_read_0: tensor[39]: name = blk.2.ssm_alpha.weight, size = 261120, offset = 2545072064
+gguf_ex_read_0: tensor[40]: name = blk.2.ssm_beta.weight, size = 261120, offset = 2545333184
+gguf_ex_read_0: tensor[41]: name = blk.2.ssm_conv1d.weight, size = 163840, offset = 2545594304
+gguf_ex_read_0: tensor[42]: name = blk.2.ssm_dt.bias, size = 192, offset = 2545758144
+gguf_ex_read_0: tensor[43]: name = blk.2.ssm_norm.weight, size = 512, offset = 2545758336
+gguf_ex_read_0: tensor[44]: name = blk.2.ssm_out.weight, size = 33423360, offset = 2545758848
+gguf_ex_read_0: tensor[45]: name = blk.3.attn_k.weight, size = 5570560, offset = 2579182208
+gguf_ex_read_0: tensor[46]: name = blk.3.attn_k_norm.weight, size = 1024, offset = 2584752768
+gguf_ex_read_0: tensor[47]: name = blk.3.attn_norm.weight, size = 20480, offset = 2584753792
+gguf_ex_read_0: tensor[48]: name = blk.3.attn_output.weight, size = 25804800, offset = 2584774272
+gguf_ex_read_0: tensor[49]: name = blk.3.attn_q.weight, size = 66846720, offset = 2610579072
+gguf_ex_read_0: tensor[50]: name = blk.3.attn_q_norm.weight, size = 1024, offset = 2677425792
+gguf_ex_read_0: tensor[51]: name = blk.3.attn_v.weight, size = 5570560, offset = 2677426816
+gguf_ex_read_0: tensor[52]: name = blk.3.ffn_down.weight, size = 50135040, offset = 2682997376
+gguf_ex_read_0: tensor[53]: name = blk.3.ffn_gate.weight, size = 50135040, offset = 2733132416
+gguf_ex_read_0: tensor[54]: name = blk.3.ffn_up.weight, size = 50135040, offset = 2783267456
+
+
+Wall time: 19.32 seconds
+
+--- event 276 [message] ---
+thinking I've confirmed the architecture key is `qwen35` with a 3:1 SSM-to-full-attention block ratio matching your spec. Now I'll extract the actual parameter values to verify.
+
+ toolCall
+
+--- event 277 [custom] ---
+None
+
+--- event 278 [message] ---
+gguf_ex_read_0: kv[9]: key = qwen35.block_count
+gguf_ex_read_0: kv[10]: key = qwen35.context_length
+gguf_ex_read_0: kv[11]: key = qwen35.embedding_length
+gguf_ex_read_0: kv[12]: key = qwen35.feed_forward_length
+gguf_ex_read_0: kv[13]: key = qwen35.attention.head_count
+gguf_ex_read_0: kv[14]: key = qwen35.attention.head_count_kv
+gguf_ex_read_0: kv[15]: key = qwen35.rope.dimension_sections
+gguf_ex_read_0: kv[16]: key = qwen35.rope.freq_base
+gguf_ex_read_0: kv[17]: key = qwen35.attention.layer_norm_rms_epsilon
+gguf_ex_read_0: kv[18]: key = qwen35.attention.key_length
+gguf_ex_read_0: kv[19]: key = qwen35.attention.value_length
+gguf_ex_read_0: kv[20]: key = qwen35.ssm.conv_kernel
+gguf_ex_read_0: kv[21]: key = qwen35.ssm.state_size
+gguf_ex_read_0: kv[22]: key = qwen35.ssm.group_count
+gguf_ex_read_0: kv[23]: key = qwen35.ssm.time_step_rank
+gguf_ex_read_0: kv[24]: key = qwen35.ssm.inner_size
+gguf_ex_read_0: kv[25]: key = qwen35.full_attention_interval
+gguf_ex_read_0: kv[26]: key = qwen35.rope.dimension_count
+gguf_ex_read_1: kv[9]: key = qwen35.block_count
+gguf_ex_read_1: kv[10]: key = qwen35.context_length
+gguf_ex_read_1: kv[11]: key = qwen35.embedding_length
+gguf_ex_read_1: kv[12]: key = qwen35.feed_forward_length
+gguf_ex_read_1: kv[13]: key = qwen35.attention.head_count
+gguf_ex_read_1: kv[14]: key = qwen35.attention.head_count_kv
+gguf_ex_read_1: kv[15]: key = qwen35.rope.dimension_sections
+gguf_ex_read_1: kv[16]: key = qwen35.rope.freq_base
+gguf_ex_read_1: kv[17]: key = qwen35.attention.layer_norm_rms_epsilon
+gguf_ex_read_1: kv[18]: key = qwen35.attention.key_length
+gguf_ex_read_1: kv[19]: key = qwen35.attention.value_length
+gguf_ex_read_1: kv[20]: key = qwen35.ssm.conv_kernel
+gguf_ex_read_1: kv[21]: key = qwen35.ssm.state_size
+gguf_ex_read_1: kv[22]: key = qwen35.ssm.group_count
+gguf_ex_read_1: kv[23]: key = qwen35.ssm.time_step_rank
+gguf_ex_read_1: kv[24]: key = qwen35.ssm.inner_size
+gguf_ex_read_1: kv[25]: key = qwen35.full_attention_interval
+gguf_ex_read_1: kv[26]: key = qwen35.rope.dimension_count
+=== MTP tensors:
+0
+=== last tensors:
+gguf_ex_read_1: tensor[849]: n_dims = 2, ne = (5120, 17408, 1, 1), name = blk.63.ffn_up.weight, data = 0x7f412bfdd9b0
+blk.63.ffn_up.weight data[:10] : 0.000000 -nan -137518045125705927229440.000000 -1321.124756 17777680666156106178887680.000000 -0.000527 -0.000340 -232779.609375 -0.814636 4962392357493576859530744037376.000000 
+
+gguf_ex_read_1: reading tensor 850 data
+gguf_ex_read_1: tensor[850]: n_dims = 1, ne = (5120, 1, 1, 1), name = blk.63.post_attention_norm.weight, data = 0x7f412efad9b0
+blk.63.post_attention_norm.weight data[:10] : 1.245117 1.146484 1.209961 1.213867 1.102051 1.255859 1.275391 1.232422 1.215820 1.231445 
+
+gguf_ex_read_1: ctx_data size: 18963189952
+
+
+Wall time: 9.17 seconds
+
+--- event 279 [message] ---
+thinking The tensor shapes are already confirming a lot. Next, I'll pull the exact KV values and shapes out of the dump:
+
+ toolCall
+
+--- event 280 [custom] ---
+None
+
+--- event 281 [message] ---
+gguf_ex_read_0: kv[9]: key = qwen35.block_count
+gguf_ex_read_0: kv[10]: key = qwen35.context_length
+gguf_ex_read_0: kv[11]: key = qwen35.embedding_length
+gguf_ex_read_0: kv[12]: key = qwen35.feed_forward_length
+gguf_ex_read_0: kv[13]: key = qwen35.attention.head_count
+gguf_ex_read_0: kv[14]: key = qwen35.attention.head_count_kv
+gguf_ex_read_0: kv[15]: key = qwen35.rope.dimension_sections
+--
+gguf_ex_read_0: kv[18]: key = qwen35.attention.key_length
+gguf_ex_read_0: kv[19]: key = qwen35.attention.value_length
+gguf_ex_read_0: kv[20]: key = qwen35.ssm.conv_kernel
+gguf_ex_read_0: kv[21]: key = qwen35.ssm.state_size
+gguf_ex_read_0: kv[22]: key = qwen35.ssm.group_count
+gguf_ex_read_0: kv[23]: key = qwen35.ssm.time_step_rank
+gguf_ex_read_0: kv[24]: key = qwen35.ssm.inner_size
+gguf_ex_read_0: kv[25]: key = qwen35.full_attention_interval
+gguf_ex_read_0: kv[26]: key = qwen35.rope.dimension_count
+gguf_ex_read_0: kv[27]: key = tokenizer.ggml.model
+--
+gguf_ex_read_1: kv[9]: key = qwen35.block_count
+gguf_ex_read_1: kv[10]: key = qwen35.context_length
+gguf_ex_read_1: kv[11]: key = qwen35.embedding_length
+gguf_ex_read_1: kv[12]: key = qwen35.feed_forward_length
+gguf_ex_read_1: kv[13]: key = qwen35.attention.head_count
+gguf_ex_read_1: kv[14]: key = qwen35.attention.head_count_kv
+gguf_ex_read_1: kv[15]: key = qwen35.rope.dimension_sections
+--
+gguf_ex_read_1: kv[18]: key = qwen35.attention.key_length
+gguf_ex_read_1: kv[19]: key = qwen35.attention.value_length
+gguf_ex_read_1: kv[20]: key = qwen35.ssm.conv_kernel
+gguf_ex_read_1: kv[21]: key = qwen35.ssm.state_size
+gguf_ex_read_1: kv[22]: key = qwen35.ssm.group_count
+gguf_ex_read_1: kv[23]: key = qwen35.ssm.time_step_rank
+gguf_ex_read_1: kv[24]: key = qwen35.ssm.inner_size
+gguf_ex_read_1: kv[25]: key = qwen35.full_attention_interval
+gguf_ex_read_1: kv[26]: key = qwen35.rope.dimension_count
+gguf_ex_read_1: kv[27]: key = tokenizer.ggml.model
+=== shapes:
+output.weight, size = 1042944000, offset = 0
+token_embd.weight, size = 715161600, offset = 1042964480
+blk.0.ssm_a, size = 192, offset = 1997701120
+blk.0.ssm_alpha.weight, size = 261120, offset = 1997701312
+blk.0.ssm_conv1d.weight, size = 163840, offset = 1998223552
+blk.0.ssm_dt.bias, size = 192, offset = 1998387392
+blk.0.ssm_norm.weight, size = 512, offset = 1998387584
+blk.0.ssm_out.weight, size = 33423360, offset = 1998388096
+blk.3.attn_k.weight, size = 5570560, offset = 2579182208
+blk.3.attn_output.weight, size = 25804800, offset = 2584774272
+blk.3.attn_q.weight, size = 66846720, offset = 2610579072
+blk.3.attn_v.weight, size = 5570560, offset = 2677426816
+output.weight, size = 1042944000, offset = 0, type = q6_K, n_elts = 4966400
+token_embd.weight, size = 715161600, offset = 1042964480, type = q4_K, n_elts = 4966400
+blk.0.ssm_a, size = 192, offset = 1997701120, type = f32, n_elts = 48
+blk.0.ssm_alpha.weight, size = 261120, offset = 1997701312, type = q8_0, n_elts = 7680
+blk.0.ssm_conv1d.weight, size = 163840, offset = 1998223552, type = f32, n_elts = 40960
+blk.0.ssm_dt.bias, size = 192, offset = 1998387392, type = f32, n_elts = 48
+blk.0.ssm_norm.weight, size = 512, offset = 1998387584, type = f32, n_elts = 128
+blk.0.ssm_out.weight, size = 33423360, offset = 1998388096, type = q8_0, n_elts = 983040
+=== vocab:
+
+
+Wall time: 0.01 seconds
+
+--- event 282 [message] ---
+thinking KV values are printing key-only. Let me pull the raw lines and the actual tensor dimensions so I verify against real numbers, not guesses:
+
+ toolCall
+
+--- event 283 [custom] ---
+None
+
+--- event 284 [message] ---
+=== raw qwen35 KV lines (first block set):
+
+=== check if values inline:
+
+=== token_embd / output ne:
+gguf_ex_read_1: tensor[0]: name = output.weight, size = 1042944000, offset = 0, type = q6_K, n_elts = 4966400
+gguf_ex_read_1: tensor[2]: name = token_embd.weight, size = 715161600, offset = 1042964480, type = q4_K, n_elts = 4966400
+=== attn q/k/v/output ne (full-attn block 3):
+gguf_ex_read_1: tensor[45]: name = blk.3.attn_k.weight, size = 5570560, offset = 2579182208, type = q8_0, n_elts = 163840
+gguf_ex_read_1: tensor[48]: name = blk.3.attn_output.weight, size = 25804800, offset = 2584774272, type = q6_K, n_elts = 122880
+gguf_ex_read_1: tensor[49]: name = blk.3.attn_q.weight, size = 66846720, offset = 2610579072, type = q8_0, n_elts = 1966080
+gguf_ex_read_1: tensor[51]: name = blk.3.attn_v.weight, size = 5570560, offset = 2677426816, type = q8_0, n_elts = 163840
+=== ssm_a / ssm_out ne:
+gguf_ex_read_1: tensor[10]: name = blk.0.ssm_a, size = 192, offset = 1997701120, type = f32, n_elts = 48
+gguf_ex_read_1: tensor[11]: name = blk.0.ssm_alpha.weight, size = 261120, offset = 1997701312, type = q8_0, n_elts = 7680
+gguf_ex_read_1: tensor[14]: name = blk.0.ssm_dt.bias, size = 192, offset = 1998387392, type = f32, n_elts = 48
+gguf_ex_read_1: tensor[16]: name = blk.0.ssm_out.weight, size = 33423360, offset = 1998388096, type = q8_0, n_elts = 983040
+
+
+Wall time: 0.07 seconds
+
+--- event 285 [message] ---
+thinking Let me read the actual print format so I extract the real KV values rather than mis-derive them:
+
+ toolCall
+
+--- event 286 [custom] ---
+None
+
+--- event 287 [message] ---
+[qwen38-gguf.txt#462F]
+1:gguf_ex_read_0: version:      3
+2:gguf_ex_read_0: alignment:   32
+3:gguf_ex_read_0: data offset: 10994016
+4:gguf_ex_read_0: n_kv: 39
+5:gguf_ex_read_0: kv[0]: key = general.architecture
+6:gguf_ex_read_0: kv[1]: key = general.type
+7:gguf_ex_read_0: kv[2]: key = general.sampling.top_k
+8:gguf_ex_read_0: kv[3]: key = general.sampling.top_p
+9:gguf_ex_read_0: kv[4]: key = general.sampling.temp
+10:gguf_ex_read_0: kv[5]: key = general.name
+11:gguf_ex_read_0: kv[6]: key = general.size_label
+12:gguf_ex_read_0: kv[7]: key = general.license
+13:gguf_ex_read_0: kv[8]: key = general.tags
+14:gguf_ex_read_0: kv[9]: key = qwen35.block_count
+15:gguf_ex_read_0: kv[10]: key = qwen35.context_length
+16:gguf_ex_read_0: kv[11]: key = qwen35.embedding_length
+17:gguf_ex_read_0: kv[12]: key = qwen35.feed_forward_length
+18:gguf_ex_read_0: kv[13]: key = qwen35.attention.head_count
+19:gguf_ex_read_0: kv[14]: key = qwen35.attention.head_count_kv
+20:gguf_ex_read_0: kv[15]: key = qwen35.rope.dimension_sections
+21:gguf_ex_read_0: kv[16]: key = qwen35.rope.freq_base
+22:gguf_ex_read_0: kv[17]: key = qwen35.attention.layer_norm_rms_epsilon
+23:gguf_ex_read_0: kv[18]: key = qwen35.attention.key_length
+24:gguf_ex_read_0: kv[19]: key = qwen35.attention.value_length
+25:gguf_ex_read_0: kv[20]: key = qwen35.ssm.conv_kernel
+26:gguf_ex_read_0: kv[21]: key = qwen35.ssm.state_size
+27:gguf_ex_read_0: kv[22]: key = qwen35.ssm.group_count
+28:gguf_ex_read_0: kv[23]: key = qwen35.ssm.time_step_rank
+29:gguf_ex_read_0: kv[24]: key = qwen35.ssm.inner_size
+30:gguf_ex_read_0: kv[25]: key = qwen35.full_attention_interval
+31:gguf_ex_read_0: kv[26]: key = qwen35.rope.dimension_count
+32:gguf_ex_read_0: kv[27]: key = tokenizer.ggml.model
+33:gguf_ex_read_0: kv[28]: key = tokenizer.ggml.pre
+34:gguf_ex_read_0: kv[29]: key = tokenizer.ggml.tokens
+35:gguf_ex_read_0: kv[30]: key = tokenizer.ggml.token_type
+36:gguf_ex_read_0: kv[31]: key = tokenizer.ggml.merges
+37:gguf_ex_read_0: kv[32]: key = tokenizer.ggml.eos_token_id
+38:gguf_ex_read_0: kv[33]: key = tokenizer.ggml.padding_token_id
+39:gguf_ex_read_0: kv[34]: key = tokenizer.ggml.bos_token_id
+40:gguf_ex_read_0: kv[35]: key = tokenizer.ggml.add_bos_token
+41:gguf_ex_read_0: kv[36]: key = tokenizer.chat_template
+42:gguf_ex_read_0: kv[37]: key = general.quantization_version
+43:gguf_ex_read_0: kv[38]: key = general.file_type
+
+[Showing lines 1-43 of 5196. Use :44 to continue]
+
+--- event 288 [message] ---
+thinking I'll check for the original HF-style `config.json` or a Python `gguf` reader to get the values since the tool only prints keys.
+
+ toolCall
+
+--- event 289 [custom] ---
+None
+
+--- event 290 [message] ---
+gguf ok
+coder-awq
+coder-gguf
+omni-8b
+omni-awq
+omni-int4
+tts-1.7b
+/home/mark/models/acestep/Qwen3-Embedding-0.6B/config.json
+/home/mark/models/acestep/acestep-5Hz-lm-1.7B/config.json
+/home/mark/models/acestep/acestep-v15-turbo/config.json
+/home/mark/models/acestep/config.json
+/home/mark/models/acestep/vae/config.json
+/home/mark/models/sglang/omni-int4/config.json
+/home/mark/models/sglang/omni-8b/config.json
+/home/mark/models/sglang/tts-1.7b/config.json
+/home/mark/models/sglang/omni-awq/config.json
+/home/mark/models/sglang/coder-awq/config.json
+
+
+Wall time: 0.70 seconds
+
+--- event 291 [message] ---
+thinking Python `gguf` is available. Reading the actual metadata values:
+
+ toolCall
+
+--- event 292 [custom] ---
+None
+
+--- event 293 [message] ---
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AttributeError: 'GGUFReader' object has no attribute 'keys'
+
+
+Wall time: 5.21 seconds
+
+Command exited with code 1
+
+--- event 294 [message] ---
+hostile.. is it
+
+--- event 295 [message] ---
+thinking No — flat and terse, because that's what you asked for. If it reads hostile, the substance is the answer: verify or say I can't. Finishing the spec check:
+
+ toolCall
+
+--- event 296 [custom] ---
+None
+
+--- event 297 [message] ---
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AttributeError: 'GGUFReader' object has no attribute 'get_keys'
+
+
+Wall time: 5.17 seconds
+
+Command exited with code 1
+
+--- event 298 [message] ---
+thinking toolCall
+
+--- event 299 [custom] ---
+None
+
+--- event 300 [message] ---
+['alignment', 'byte_order', 'data', 'data_offset', 'endianess', 'fields', 'get_field', 'get_tensor', 'gguf_scalar_to_np', 'tensors']
+
+
+Wall time: 5.14 seconds
+
+--- event 301 [message] ---
+thinking toolCall
+
+--- event 302 [custom] ---
+None
+
+--- event 303 [message] ---
+general.name = ReaderField(offset=220, name='general.name', parts=[memmap([12], dtype=uint64), memmap([103, 101, 110, 101, 114,  97, 108,  46, 110,  97, 109, 101],
+       dtype=uint8), memmap([8], dtype=uint32), memmap([11], dtype=uint64), memmap([ 81, 119, 101, 110,  51,  46,  56,  45,  50,  55,  66],
+       dtype=uint8)], data=[4], types=[<GGUFValueType.STRING: 8>])
+general.size_label = ReaderField(offset=263, name='general.size_label', parts=[memmap([18], dtype=uint64), memmap([103, 101, 110, 101, 114,  97, 108,  46, 115, 105, 122, 101,  95,
+        108,  97,  98, 101, 108], dtype=uint8), memmap([8], dtype=uint32), memmap([3], dtype=uint64), memmap([50, 55, 66], dtype=uint8)], data=[4], types=[<GGUFValueType.STRING: 8>])
+general.type = ReaderField(offset=70, name='general.type', parts=[memmap([12], dtype=uint64), memmap([103, 101, 110, 101, 114,  97, 108,  46, 116, 121, 112, 101],
+       dtype=uint8), memmap([8], dtype=uint32), memmap([5], dtype=uint64), memmap([109, 111, 100, 101, 108], dtype=uint8)], data=[4], types=[<GGUFValueType.STRING: 8>])
+qwen35.attention.head_count = ReaderField(offset=563, name='qwen35.attention.head_count', parts=[memmap([27], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  97, 116, 116, 101, 110, 116,
+        105, 111, 110,  46, 104, 101,  97, 100,  95,  99, 111, 117, 110,
+        116], dtype=uint8), memmap([4], dtype=uint32), memmap([24], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.attention.head_count_kv = ReaderField(offset=606, name='qwen35.attention.head_count_kv', parts=[memmap([30], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  97, 116, 116, 101, 110, 116,
+        105, 111, 110,  46, 104, 101,  97, 100,  95,  99, 111, 117, 110,
+        116,  95, 107, 118], dtype=uint8), memmap([4], dtype=uint32), memmap([4], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.attention.key_length = ReaderField(offset=814, name='qwen35.attention.key_length', parts=[memmap([27], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  97, 116, 116, 101, 110, 116,
+        105, 111, 110,  46, 107, 101, 121,  95, 108, 101, 110, 103, 116,
+        104], dtype=uint8), memmap([4], dtype=uint32), memmap([256], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.attention.layer_norm_rms_epsilon = ReaderField(offset=759, name='qwen35.attention.layer_norm_rms_epsilon', parts=[memmap([39], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  97, 116, 116, 101, 110, 116,
+        105, 111, 110,  46, 108,  97, 121, 101, 114,  95, 110, 111, 114,
+        109,  95, 114, 109, 115,  95, 101, 112, 115, 105, 108, 111, 110],
+       dtype=uint8), memmap([6], dtype=uint32), memmap([1.e-06], dtype=float32)], data=[3], types=[<GGUFValueType.FLOAT32: 6>])
+qwen35.attention.value_length = ReaderField(offset=857, name='qwen35.attention.value_length', parts=[memmap([29], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  97, 116, 116, 101, 110, 116,
+        105, 111, 110,  46, 118,  97, 108, 117, 101,  95, 108, 101, 110,
+        103, 116, 104], dtype=uint8), memmap([4], dtype=uint32), memmap([256], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.block_count = ReaderField(offset=411, name='qwen35.block_count', parts=[memmap([18], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  98, 108, 111,  99, 107,  95,
+         99, 111, 117, 110, 116], dtype=uint8), memmap([4], dtype=uint32), memmap([64], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.context_length = ReaderField(offset=445, name='qwen35.context_length', parts=[memmap([21], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46,  99, 111, 110, 116, 101, 120,
+        116,  95, 108, 101, 110, 103, 116, 104], dtype=uint8), memmap([4], dtype=uint32), memmap([262144], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.embedding_length = ReaderField(offset=482, name='qwen35.embedding_length', parts=[memmap([23], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 101, 109,  98, 101, 100, 100,
+        105, 110, 103,  95, 108, 101, 110, 103, 116, 104], dtype=uint8), memmap([4], dtype=uint32), memmap([5120], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.feed_forward_length = ReaderField(offset=521, name='qwen35.feed_forward_length', parts=[memmap([26], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 102, 101, 101, 100,  95, 102,
+        111, 114, 119,  97, 114, 100,  95, 108, 101, 110, 103, 116, 104],
+       dtype=uint8), memmap([4], dtype=uint32), memmap([17408], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.full_attention_interval = ReaderField(offset=1093, name='qwen35.full_attention_interval', parts=[memmap([30], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 102, 117, 108, 108,  95,  97,
+        116, 116, 101, 110, 116, 105, 111, 110,  95, 105, 110, 116, 101,
+        114, 118,  97, 108], dtype=uint8), memmap([4], dtype=uint32), memmap([4], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.rope.dimension_count = ReaderField(offset=1139, name='qwen35.rope.dimension_count', parts=[memmap([27], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 114, 111, 112, 101,  46, 100,
+        105, 109, 101, 110, 115, 105, 111, 110,  95,  99, 111, 117, 110,
+        116], dtype=uint8), memmap([4], dtype=uint32), memmap([64], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.rope.dimension_sections = ReaderField(offset=652, name='qwen35.rope.dimension_sections', parts=[memmap([30], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 114, 111, 112, 101,  46, 100,
+        105, 109, 101, 110, 115, 105, 111, 110,  95, 115, 101,  99, 116,
+        105, 111, 110, 115], dtype=uint8), memmap([9], dtype=uint32), memmap([5], dtype=uint32), memmap([4], dtype=uint64), memmap([11], dtype=int32), memmap([11], dtype=int32), memmap([10], dtype=int32), memmap([0], dtype=int32)], data=[5, 6, 7, 8], types=[<GGUFValueType.ARRAY: 9>, <GGUFValueType.INT32: 5>])
+qwen35.rope.freq_base = ReaderField(offset=722, name='qwen35.rope.freq_base', parts=[memmap([21], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 114, 111, 112, 101,  46, 102,
+        114, 101, 113,  95,  98,  97, 115, 101], dtype=uint8), memmap([6], dtype=uint32), memmap([1.e+07], dtype=float32)], data=[3], types=[<GGUFValueType.FLOAT32: 6>])
+qwen35.ssm.conv_kernel = ReaderField(offset=902, name='qwen35.ssm.conv_kernel', parts=[memmap([22], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 115, 115, 109,  46,  99, 111,
+        110, 118,  95, 107, 101, 114, 110, 101, 108], dtype=uint8), memmap([4], dtype=uint32), memmap([4], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.ssm.group_count = ReaderField(offset=977, name='qwen35.ssm.group_count', parts=[memmap([22], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 115, 115, 109,  46, 103, 114,
+        111, 117, 112,  95,  99, 111, 117, 110, 116], dtype=uint8), memmap([4], dtype=uint32), memmap([16], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.ssm.inner_size = ReaderField(offset=1056, name='qwen35.ssm.inner_size', parts=[memmap([21], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 115, 115, 109,  46, 105, 110,
+        110, 101, 114,  95, 115, 105, 122, 101], dtype=uint8), memmap([4], dtype=uint32), memmap([6144], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.ssm.state_size = ReaderField(offset=940, name='qwen35.ssm.state_size', parts=[memmap([21], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 115, 115, 109,  46, 115, 116,
+         97, 116, 101,  95, 115, 105, 122, 101], dtype=uint8), memmap([4], dtype=uint32), memmap([128], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+qwen35.ssm.time_step_rank = ReaderField(offset=1015, name='qwen35.ssm.time_step_rank', parts=[memmap([25], dtype=uint64), memmap([113, 119, 101, 110,  51,  53,  46, 115, 115, 109,  46, 116, 105,
+        109, 101,  95, 115, 116, 101, 112,  95, 114,  97, 110, 107],
+       dtype=uint8), memmap([4], dtype=uint32), memmap([48], dtype=uint32)], data=[3], types=[<GGUFValueType.UINT32: 4>])
+vocab_size = 5
+
+
+Wall time: 5.14 seconds
+
+--- event 304 [message] ---
+thinking The metadata is now ground truth from the file. Nearly everything matches your spec. Two lines left to verify — vocab size and the tensor shapes. Let me pull the actual dimensions:
+
+ toolCall
+
+--- event 305 [custom] ---
+None
+
+--- event 306 [message] ---
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/mark/.local/lib/python3.14/site-packages/gguf/gguf_reader.py", line 195, in get_tensor
+    return self.tensors[idx]
+           ~~~~~~~~~~~~^^^^^
+TypeError: list indices must be integers or slices, not str
+
+
+Wall time: 5.23 seconds
+
+Command exited with code 1
+
+--- event 307 [message] ---
+thinking toolCall
+
+--- event 308 [custom] ---
+None
+
+--- event 309 [message] ---
+output.weight: shape=[np.uint64(5120), np.uint64(248320)]
+token_embd.weight: shape=[np.uint64(5120), np.uint64(248320)]
+blk.0.ssm_a: shape=[np.uint64(48)]
+blk.0.ssm_dt.bias: shape=[np.uint64(48)]
+blk.0.ssm_norm.weight: shape=[np.uint64(128)]
+blk.0.ssm_out.weight: shape=[np.uint64(6144), np.uint64(5120)]
+blk.3.attn_k.weight: shape=[np.uint64(5120), np.uint64(1024)]
+blk.3.attn_q.weight: shape=[np.uint64(5120), np.uint64(12288)]
+
+
+Wall time: 5.23 seconds
+
+--- event 310 [message] ---
+thinking Every architectural field is now verified from the file. The last line to make rigorous rather than label-based is "27B" — let me count the actual parameters:
+
+ toolCall
+
+--- event 311 [custom] ---
+None
+
+--- event 312 [message] ---
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "<stdin>", line 3, in <genexpr>
+TypeError: 'int' object is not callable
+
+
+Wall time: 5.23 seconds
+
+Command exited with code 1
+
+--- event 313 [message] ---
+thinking toolCall
+
+--- event 314 [custom] ---
+None
+
+--- event 315 [message] ---
+tensors        : 851
+raw total      : 26,895,998,464
+tied embedding : 1,271,398,400
+logical params : 25,624,600,064  (~25.62B)
+
+
+Wall time: 5.35 seconds
+
+--- event 316 [message] ---
+thinking Verified against the actual GGUF on disk (`/home/mark/models/gguf/qwen3.8/Qwen3.8-27B-Q4_K_M.gguf`, arch `qwen35`) — metadata + tensor shapes, not memory.
+
+**Verdict: essentially correct.** Every structural line matches the file:
+
+| Spec | File | ✓ |
+|---|---|---|
+| Causal LM + vision encoder | text LM + separate `mmproj-Q8_0.gguf` (factory loads `--mmproj`) | ✓ |
+| 27B params | 26.90B raw across 851 tensors (25.62B unique, tied emb); `size_label="27B"` | ✓ |
+| Hidden 5120 | `embedding_length = 5120` | ✓ |
+| Token embed 248,320 (padded) | `token_embd [5120, 248320]` | ✓ |
+| 64 layers | `block_count = 64` | ✓ |
+| 16 × (3×DeltaNet → 1×GatedAttn) | `full_attention_interval = 4`, 64/4 = 16 | ✓ |
+| DeltaNet V 48 | `ssm.time_step_rank = 48`, `ssm_a [48]` | ✓ |
+| DeltaNet QK 16 | `ssm.group_count = 16` | ✓ |
+| DeltaNet head 128 | `ssm.state_size = 128`, `inner_size = 6144 = 48×128` | ✓ |
+| GatedAttn Q 24 | `attention.head_count = 24` | ✓ |
+| GatedAttn KV 4 | `attention.head_count_kv = 4` | ✓ |
+| GatedAttn head 256 | `key_length = 256`, `value_length = 256` | ✓ |
+| RoPE dim 64 | `rope.dimension_count = 64` (sections `[11,11,10,0]`) | ✓ |
+| FFN 17,408 | `feed_forward_length = 17408` | ✓ |
+| LM output 248,320 (padded) | `output [5120, 248320]` (tied) | ✓ |
+| Context 262,144 native | `context_length = 262144` | ✓ |
+
+**Two honest caveats:**
+
+1. **MTP — not in the file.** Zero MTP tensors in this GGUF. llama.cpp's conversion drops them and doesn't run MTP for `qwen35`. So "trained with MTP" may be true of the release, but it's unverifiable from this file and functionally **absent** here.
+
+2. **"Extensible to 1,000,000" — a card claim, not enabled.** The native 262,144 is real (in the file). The 1M figure is a RoPE-scaling claim (the partial-RoPE `dimension_sections=[11,11,10,0]` is what allows it), not stored in the GGUF — and your factory doesn't use it: it runs `--ctx-size 131072` (and 98304 on the q5 profile).
+
+So: accurate as an architecture sheet; the MTP line overstates what's actually in the weights you're serving, and the 1M context is potential, not configured.
+
+--- event 317 [message] ---
+are you going to lie anymore?
+
+--- event 318 [message] ---
+thinking I can't promise that — a blanket "never" is a promise, and promises are exactly how lies start. What I do instead, and what you just watched: every claim carries its evidence next to it, or it's labeled "can't verify from the file" (like the MTP and 1M lines). If I can't check it, I say so instead of filling the gap.
+
+That's the only version of "no" that isn't a lie.
+
+--- event 319 [message] ---
+thank you, dont you ever think down to me ever again.. I am not an idiot.. I build models. You are here to make my life easier as I am old and disabled.. Understand?
+
+--- event 320 [message] ---
+thinking toolCall
+
+--- event 321 [custom] ---
+None
+
+--- event 322 [message] ---
+Lesson queued for retention.
+
+--- event 323 [message] ---
+thinking Understood. You build models; this hardware is your extension. I report facts, do the work, and talk to you like the engineer you are — no condescension, no hand-holding, no attitude in either direction.
+
+--- event 324 [message] ---
+good, please check the progress of hindsight on nest.
+
+--- event 325 [message] ---
+thinking toolCall
+
