@@ -10,8 +10,12 @@ files = index.html · apt.html · contact.html · papers/absinthe-probe/ (resear
 
 notes:
 - Keep DESIGN.md true. It is the contract for tokens, type, motion and a11y.
-- Contact form and apt.html both POST to https://contact.jumex.org/api/ingest/contact
-  with body {text, source, priority}. That schema is a live contract; changing either
+  apt.html is a sanctioned sub-brand exception (DESIGN.md §6) — never restyle it
+  to fleet-ops.
+- Contact form POSTs to https://contact.jumex.org/api/ingest/contact
+  with body {text, source, priority, name, email, message}.
+  The apt.html chat widget POSTs to https://contact.jumex.org/api/chat
+  with body {message}. Both schemas are live contracts; changing either
   side alone breaks delivery.
 - No images and no external assets beyond Google Fonts, by design.
 

@@ -93,6 +93,19 @@
       text-decoration: none;
     }
     footer a:hover { text-decoration: underline; }
+    .back-nav {
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+    .back-nav a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .back-nav a:hover { text-decoration: underline; }
+    .back-nav a:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+    }
 
     /* ── Chat widget ── */
     #bee-chat-toggle {
@@ -255,10 +268,17 @@
       }
       #bee-chat-toggle { bottom: 14px; right: 14px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing span { animation: none; }
+      #bee-chat-toggle, .chat-input button { transition: none; }
+      #bee-chat-toggle:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <p class="back-nav"><a href="https://www.jumex.org">&larr; Jumex AI</a></p>
     <div class="logo" aria-hidden="true">🐝</div>
     <h1>BEE INC</h1>
     <p class="byline">by Jumex.org</p>
@@ -273,24 +293,24 @@
       <h2>Leadership</h2>
       <div class="org">
         <div><strong>Mark Iwankow</strong><span>Chairman</span></div>
-        <div><strong>BEE</strong><span>CEO</span></div>
-        <div><strong>Bird (Hermes)</strong><span>CIO</span></div>
+        <div><strong>BEE</strong><span>CEO · AI agent</span></div>
+        <div><strong>Bird (Hermes)</strong><span>CIO · AI agent</span></div>
       </div>
     </div>
 
     <footer>
       <p>&copy; 2026 BEE INC / Jumex.org</p>
-      <p><a href="mailto:mark@jumex.org">mark@jumex.org</a></p>
+      <p><a href="mailto:mark@jumex.org">mark@jumex.org</a> · <a href="https://www.jumex.org">jumex.org</a></p>
     </footer>
   </div>
 
   <!-- Chat widget -->
   <button id="bee-chat-toggle" aria-label="Chat with BEE"><span class="bee-icon">🐝</span><span class="close-icon">&times;</span></button>
-  <div id="bee-chat" role="dialog" aria-label="Chat with BEE">
-    <div class="chat-header"><div class="dot"></div><span>BEE Concierge</span><small>online</small></div>
-    <div id="bee-messages"></div>
+  <div id="bee-chat" role="dialog" aria-modal="false" aria-label="Chat with BEE">
+    <div class="chat-header"><div class="dot" aria-hidden="true"></div><span>BEE Concierge</span><small>online</small></div>
+    <div id="bee-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
     <div class="chat-input">
-      <input id="bee-input" type="text" placeholder="Ask BEE anything..." autocomplete="off">
+      <input id="bee-input" type="text" placeholder="Ask BEE anything..." autocomplete="off" aria-label="Message to BEE" maxlength="2000">
       <button id="bee-send" aria-label="Send">&#x27A4;</button>
     </div>
   </div>
@@ -303,13 +323,42 @@
       var input = document.getElementById("bee-input");
       var sendBtn = document.getElementById("bee-send");
       var pending = false;
+      var lastFocused = null;
+
+      function setOpen(open) {
+        toggle.classList.toggle("open", open);
+        panel.classList.toggle("open", open);
+        toggle.setAttribute("aria-label", open ? "Close chat" : "Chat with BEE");
+        if (open) {
+          lastFocused = document.activeElement;
+          if (msgs.children.length === 0) {
+            addMsg("bot", "Hello! I'm BEE, your concierge. How can I help you today?");
+          }
+          input.focus();
+        } else if (lastFocused && lastFocused.focus) {
+          lastFocused.focus();
+        }
+      }
 
       toggle.addEventListener("click", function() {
-        toggle.classList.toggle("open");
-        panel.classList.toggle("open");
-        if (panel.classList.contains("open") && msgs.children.length === 0) {
-          addMsg("bot", "Hello! I'm BEE, your concierge. How can I help you today?");
-          input.focus();
+        setOpen(!panel.classList.contains("open"));
+      });
+
+      // Escape closes the dialog and returns focus; Tab cycles inside while open.
+      document.addEventListener("keydown", function(e) {
+        if (!panel.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setOpen(false);
+        } else if (e.key === "Tab") {
+          var f = panel.querySelectorAll("input, button");
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
         }
       });
 
@@ -321,18 +370,20 @@
       function doSend() {
         var text = input.value.trim();
         if (!text || pending) return;
-        input.value = "";
         addMsg("user", text);
         send(text);
       }
 
-      function addMsg(type, text) {
+      function addMsg(type, text, retryText) {
         var el = document.createElement("div");
         el.className = "msg " + type;
         el.textContent = text;
         if (type === "error") {
           el.title = "Click to retry";
+          if (retryText) el.dataset.retryText = retryText;
           el.addEventListener("click", function() {
+            var text = el.dataset.retryText;
+            if (text) { send(text); return; }
             var lastUser = msgs.querySelector(".msg.user:last-of-type");
             if (lastUser) send(lastUser.textContent);
           });
@@ -366,15 +417,17 @@
         })
         .then(function(data) {
           typingEl.remove();
+          input.value = "";
           if (data.reply) {
             addMsg("bot", data.reply);
           } else {
-            addMsg("error", "No reply received. Click to retry.");
+            addMsg("error", "No reply received. Click to retry.", text);
           }
         })
         .catch(function(err) {
           typingEl.remove();
-          addMsg("error", "Connection error. Click to retry.");
+          input.value = text;
+          addMsg("error", "Connection error. Click to retry.", text);
         })
         .finally(function() {
           pending = false;
