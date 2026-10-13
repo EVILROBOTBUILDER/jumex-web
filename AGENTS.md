@@ -4,8 +4,13 @@ Static public front door for Jumex AI. Hand-authored HTML/CSS, no framework, no 
 stack = plain HTML + inline CSS · design tokens and rules documented in DESIGN.md
 build = none — the files in the repo ARE the deployable artifact
 install = none — there are no dependencies
-test = none — no test suite exists
-validation = check every file parses and every relative link resolves
+test = `python3 check.py` — no deps, no network: parses all 3 pages, resolves relative
+       links, asserts both live contracts (endpoint + exact field names) are still
+       intact, and rejects any external asset outside the sanctioned allow-list
+test:live = `python3 check.py --live` — additionally probes that both API routes exist.
+       Sends no data on purpose: a POST-only route answers GET with 405, which proves
+       the route is there without writing a test ticket into the real contact pipeline
+validation = `python3 check.py` exits 0
 files = index.html · apt.html · contact.html · papers/absinthe-probe/ (research bundle)
 
 notes:
@@ -19,4 +24,5 @@ notes:
   side alone breaks delivery.
 - No images and no external assets beyond Google Fonts, by design.
 
-done = all three HTML files parse, no relative link is broken, DESIGN.md still matches the markup.
+done = `python3 check.py` exits 0 (all three HTML files parse, no relative link is broken,
+       both contracts intact) and DESIGN.md still matches the markup.
