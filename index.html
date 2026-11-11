@@ -15,26 +15,181 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--ink-950:#0a0a0f;--ink-900:#12121a;--ink-850:#16161f;--line:#222;--line-strong:#2a2a33;--text:#e0e0e0;--muted:#999;--dim:#9a9a9a;--cyan:#00d9ff;--green:#00ff88;--signal:linear-gradient(110deg,var(--cyan),var(--green));--unit:4px;--gutter:clamp(20px,4vw,32px);--max:1160px;--radius:4px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink-950);color-scheme:dark}body{margin:0;background:var(--ink-950);color:var(--text);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(0,217,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 80%);z-index:-1}a{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:5px}a:hover{color:var(--green)}:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.skip-link{position:absolute;top:-60px;left:var(--gutter);z-index:10;padding:8px 12px;background:var(--cyan);color:var(--ink-950);font:600 12px/1 JetBrains Mono,monospace;text-decoration:none}.skip-link:focus{top:12px}.skip-link:hover{color:var(--ink-950)}.container{width:min(calc(100% - 2 * var(--gutter)),var(--max));margin-inline:auto}.mono,.eyebrow,.nav,.stat,.agent-name,.agent-index,.terminal-link{font-family:JetBrains Mono,'Courier New',monospace}.eyebrow{display:flex;align-items:center;gap:10px;margin:0;color:var(--muted);font-size:12px;letter-spacing:.08em;line-height:1.4}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,255,136,.09);animation:pulse 2.2s ease-in-out infinite}.site-header{position:relative;border-bottom:1px solid var(--line);background:rgba(10,10,15,.86);backdrop-filter:blur(12px);z-index:2}.masthead{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}.brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--cyan);border-radius:2px;color:var(--cyan);font:600 16px/1 JetBrains Mono,monospace;box-shadow:inset 0 0 14px rgba(0,217,255,.08)}.brand-name{font:600 16px/1 Space Grotesk,system-ui,sans-serif;letter-spacing:.02em}.brand-name em{font-style:normal;background:var(--signal);background-clip:text;-webkit-background-clip:text;color:transparent}.brand-sub{display:block;margin-top:4px;color:var(--dim);font:400 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;text-transform:uppercase}.nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);font-size:11px}.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--text)}
-    .hero{position:relative;min-height:calc(100vh - 77px);display:flex;align-items:center;padding:clamp(72px,10vw,110px) 0 72px;overflow:hidden}.hero:after{content:"";position:absolute;right:-12%;top:12%;width:min(52vw,650px);height:min(52vw,650px);border:1px solid rgba(0,217,255,.1);border-radius:50%;box-shadow:0 0 0 36px rgba(0,217,255,.025),0 0 0 72px rgba(0,255,136,.018);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:900px}.hero .eyebrow{margin-bottom:28px;color:var(--green)}h1,h2,h3{font-family:Space Grotesk,system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}h1{max-width:850px;margin:0 0 28px;font-size:clamp(52px,8.3vw,104px);line-height:.96}h1 span{background:var(--signal);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-copy{max-width:690px;margin:0;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.65}.hero-rule{width:100%;height:1px;margin:clamp(48px,8vw,88px) 0 0;background:var(--signal);opacity:.65}.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:820px;margin-top:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}.stat{padding:18px 20px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.08em}.stat strong{display:block;margin-bottom:5px;color:var(--text);font-size:17px;font-weight:500;letter-spacing:0}.stat span{color:var(--dim)}
-    .section{padding:clamp(92px,12vw,160px) 0;border-top:1px solid var(--line)}.section-grid{display:grid;grid-template-columns:minmax(230px,4fr) minmax(0,7fr);gap:clamp(40px,10vw,148px)}.section-heading{position:relative}.section-heading:after{content:"";display:block;width:52px;height:1px;margin-top:30px;background:var(--signal)}.section-label{margin:0 0 22px;color:var(--cyan);font:500 12px/1.4 JetBrains Mono,monospace;letter-spacing:.08em}h2{max-width:420px;margin:0;font-size:clamp(36px,5vw,64px);line-height:1.02}h3{margin:0;font-size:clamp(24px,3vw,36px);line-height:1.1}.lead{max-width:65ch;margin:0;color:var(--muted);font-size:18px;line-height:1.75}.lead+.lead{margin-top:18px}.fleet-meta{margin:32px 0 0;color:var(--dim);font:400 12px/1.6 JetBrains Mono,monospace}.roster{margin:44px 0 0;border-top:1px solid var(--line)}.agent{display:grid;grid-template-columns:32px 150px 1fr;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);transition:background 180ms ease-out,transform 180ms ease-out}.agent:hover{background:linear-gradient(90deg,rgba(0,217,255,.055),transparent 65%);transform:translateX(5px)}.agent-index{color:var(--dim);font-size:10px}.agent-name{color:var(--text);font-size:13px;font-weight:600;letter-spacing:.08em}.agent-name:before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 2px 0;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(0,255,136,.4)}.agent-role{color:var(--muted);font-size:14px}
-    .work{background:rgba(18,18,26,.46)}.deployment{position:relative;padding:clamp(28px,5vw,60px);border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(22,22,31,.96),rgba(12,12,18,.96));overflow:hidden}.deployment:before{content:"DEPLOYMENT / 001";position:absolute;top:0;right:0;padding:12px 16px;color:var(--dim);font:400 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}.deployment .eyebrow{margin-bottom:24px}.deployment p:not(.eyebrow){max-width:58ch;margin:22px 0 32px;color:var(--muted);font-size:16px}.button{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border:1px solid var(--cyan);border-radius:2px;color:var(--text);font:500 11px/1 JetBrains Mono,monospace;text-decoration:none;transition:background 180ms ease-out,color 180ms ease-out,transform 180ms ease-out}.button:after{content:"↗";color:var(--green);font-size:15px}.button:hover{background:var(--cyan);color:var(--ink-950);transform:translateY(-2px)}.button:hover:after{color:var(--ink-950)}.apt-note{margin:36px 0 0;color:var(--dim);font:400 12px/1.6 JetBrains Mono,monospace}.apt-note span{color:var(--green)}
-    .contact{padding:clamp(76px,9vw,116px) 0;background:var(--ink-850);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}.contact h2{max-width:650px;margin-bottom:28px}.terminal-link{display:inline-block;color:var(--green);font-size:clamp(14px,2vw,19px);text-decoration:none}.terminal-link:hover{color:var(--cyan)}.site-footer{padding:28px 0 36px;color:var(--dim);font:400 12px/1.7 JetBrains Mono,monospace}.footer-row{display:flex;justify-content:space-between;gap:24px}.footer-row p{margin:0}.footer-row p:nth-child(2){color:var(--muted)}
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}@media(max-width:720px){.brand-sub{display:none}.nav{gap:14px}.hero{min-height:auto;padding-top:100px}.hero:after{right:-42%;top:20%;width:90vw;height:90vw}.stat-strip{grid-template-columns:repeat(2,1fr)}.section-grid{grid-template-columns:1fr;gap:46px}.agent{grid-template-columns:24px 132px 1fr;gap:10px}.footer-row{display:block}.footer-row p+p{margin-top:8px}}@media(max-width:480px){.masthead{min-height:68px}.brand-mark{width:29px;height:29px}.nav{gap:10px}.nav a{font-size:13px}h1{font-size:clamp(47px,14vw,70px)}.hero-copy{font-size:16px}.stat{padding:15px 12px}.agent{grid-template-columns:22px 1fr;gap:4px;padding:15px 0}.agent-role{grid-column:2;font-size:13px}.agent-index{grid-row:span 2}.deployment{padding:28px 20px}.deployment:before{position:static;display:inline-block;margin:-28px 0 28px -20px}.section{padding:82px 0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.eyebrow:before{animation:none}.agent,.button{transition:none}.agent:hover,.button:hover{transform:none}}
+    :root{--ink-950:#0a0a0f;--ink-900:#12121a;--ink-850:#16161f;--line:#222;--line-strong:#2a2a33;--text:#e0e0e0;--muted:#999;--dim:#9a9a9a;--cyan:#00d9ff;--green:#00ff88;--signal:linear-gradient(110deg,var(--cyan),var(--green));--unit:4px;--gutter:clamp(20px,4vw,32px);--max:1160px;--radius:4px;--mono:JetBrains Mono,'Courier New',monospace;--display:Space Grotesk,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px;background:var(--ink-950);color-scheme:dark;scrollbar-color:#2a2a33 var(--ink-950)}body{margin:0;background:var(--ink-950);color:var(--text);font:400 16px/1.65 var(--body);overflow-x:clip;caret-color:var(--cyan)}
+    ::selection{background:rgba(0,217,255,.3);color:#fff}
+    ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--ink-950)}::-webkit-scrollbar-thumb{background:#2a2a33;border:2px solid var(--ink-950);border-radius:6px}::-webkit-scrollbar-thumb:hover{background:#3a3a47}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(0,217,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 80%);z-index:0}
+    a{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:5px}a:hover{color:var(--green)}:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+    .skip-link{position:absolute;top:-60px;left:var(--gutter);z-index:20;padding:8px 12px;background:var(--cyan);color:var(--ink-950);font:600 12px/1 var(--mono);text-decoration:none}.skip-link:focus{top:12px}.skip-link:hover{color:var(--ink-950)}
+
+    /* ---- scene layer ---- */
+    #scene{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%}
+    #scene-labels{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+    .scene-label{position:absolute;top:0;left:0;padding:5px 8px;border:1px solid rgba(0,217,255,.28);border-radius:2px;background:rgba(10,10,15,.55);color:rgba(0,217,255,.88);font:400 9px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:opacity 220ms ease-out}
+    .scene-label--node{opacity:.8}
+    .scene-label--agent{opacity:0;border-color:rgba(0,255,136,.34);color:var(--green)}
+    .scene-label--agent span{color:var(--text);font-weight:600;margin-right:8px}
+    .scene-label--agent.is-hot{opacity:1}
+    .page{position:relative;z-index:1}
+
+    .container{width:min(calc(100% - 2 * var(--gutter)),var(--max));margin-inline:auto}
+    .mono,.eyebrow,.nav,.stat,.agent-name,.agent-index,.terminal-link,.button,.section-label,.project-tag,.note-head{font-family:var(--mono)}
+    .eyebrow{display:flex;align-items:center;gap:10px;margin:0;color:var(--muted);font-size:12px;letter-spacing:.04em;line-height:1.4}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,255,136,.09);animation:pulse 2.2s ease-in-out infinite}
+
+    /* ---- header ---- */
+    .site-header{position:sticky;top:0;border-bottom:1px solid var(--line);background:rgba(10,10,15,.86);backdrop-filter:blur(12px);z-index:10}
+    .masthead{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
+    .brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--cyan);border-radius:2px;color:var(--cyan);font:600 16px/1 var(--mono);box-shadow:inset 0 0 14px rgba(0,217,255,.08)}
+    .brand-name{font:600 16px/1 var(--display);letter-spacing:.02em}
+    .brand-name em{font-style:normal;background:var(--signal);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .brand-sub{display:block;margin-top:4px;color:var(--dim);font:400 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .nav{display:flex;align-items:center;gap:clamp(14px,3vw,32px);font-size:11px}
+    .nav a{color:var(--muted);text-decoration:none}
+    .nav a:hover{color:var(--text)}
+
+    /* ---- hero ---- */
+    .hero{position:relative;min-height:calc(100vh - 77px);display:flex;align-items:center;padding:clamp(72px,10vw,110px) 0 72px}
+    .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(10,10,15,.94) 0%,rgba(10,10,15,.78) 34%,rgba(10,10,15,.18) 62%,rgba(10,10,15,0) 82%)}
+    .hero-content{position:relative;max-width:900px}
+    .hero .eyebrow{margin-bottom:28px;color:var(--green)}
+    h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+    h1{max-width:850px;margin:0 0 28px;font-size:clamp(52px,8vw,96px);line-height:.96}
+    h1 span{background:var(--signal);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero-copy{max-width:660px;margin:0;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+    .hero-rule{width:100%;max-width:820px;height:1px;margin:clamp(48px,8vw,88px) 0 0;background:var(--signal);opacity:.65}
+    .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:820px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:rgba(10,10,15,.8)}
+    .stat{padding:18px 20px;border-top:1px solid var(--line);font-size:12px;font-variant-numeric:tabular-nums}
+    .stat strong{display:block;margin-bottom:5px;color:var(--text);font-size:17px;font-weight:500;letter-spacing:0}
+    .stat span{color:var(--dim);letter-spacing:.08em}
+
+    /* ---- sections ---- */
+    .section{position:relative;padding:clamp(92px,12vw,160px) 0;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(10,10,15,.6),rgba(10,10,15,.9) 14%,rgba(10,10,15,.9) 86%,rgba(10,10,15,.6))}
+    .section-grid{display:grid;grid-template-columns:minmax(230px,4fr) minmax(0,7fr);gap:clamp(40px,10vw,148px)}
+    .section-heading{position:relative}
+    .section-heading:after{content:"";display:block;width:52px;height:1px;margin-top:30px;background:var(--signal)}
+    .section-label{margin:0 0 22px;color:var(--cyan);font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.4}
+    h2{max-width:420px;margin:0;font-size:clamp(36px,5vw,60px);line-height:1.02}
+    h3{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1}
+    .lead{max-width:68ch;margin:0;color:var(--muted);font-size:18px;line-height:1.75}
+    .lead+.lead{margin-top:18px}
+    .fleet-meta{margin:32px 0 0;color:var(--dim);font:400 12px/1.6 var(--mono)}
+    .roster{margin:44px 0 0;border-top:1px solid var(--line)}
+    .agent{display:grid;grid-template-columns:32px 150px 1fr;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);transition:background 180ms ease-out,transform 180ms ease-out}
+    .agent:hover{background:linear-gradient(90deg,rgba(0,217,255,.055),transparent 65%);transform:translateX(5px)}
+    .agent-index{color:var(--dim);font-size:11px}
+    .agent-name{color:var(--text);font-size:13px;font-weight:600;letter-spacing:.08em}
+    .agent-name:before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 2px 0;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(0,255,136,.4)}
+    .agent-role{color:var(--muted);font-size:14px}
+
+    /* ---- work: stacked project panels ---- */
+    .projects{margin-top:44px;display:grid;gap:20px}
+    .project{position:relative;padding:clamp(28px,5vw,56px);border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(22,22,31,.96),rgba(12,12,18,.96));overflow:hidden}
+    .project-tag{position:absolute;top:0;right:0;margin:0;padding:12px 16px;color:var(--dim);font:400 11px/1 var(--mono);letter-spacing:.08em;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+    .project .eyebrow{margin-bottom:22px}
+    .project p:not(.eyebrow){max-width:58ch;margin:20px 0 30px;color:var(--muted);font-size:16px}
+    .project:hover{border-color:rgba(0,217,255,.35)}
+
+    /* ---- notes: field-note log ---- */
+    .notes{margin-top:44px;border-top:1px solid var(--line)}
+    .note{padding:34px 0;border-bottom:1px solid var(--line)}
+    .note-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;color:var(--green);font-size:13px;font-weight:600;letter-spacing:.08em;line-height:1.5}
+    .note-date{color:var(--dim);font:400 11px/1.4 var(--mono);letter-spacing:.04em}
+    .note p{margin:12px 0 0;color:var(--muted);font-size:16px;line-height:1.75;max-width:68ch}
+
+    /* ---- buttons ---- */
+    .button{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border:1px solid var(--cyan);border-radius:2px;color:var(--text);font-size:11px;font-weight:500;line-height:1;text-decoration:none;transition:background 180ms ease-out,color 180ms ease-out,transform 180ms ease-out}
+    .button:after{content:"↗";color:var(--green);font-size:15px}
+    .button:hover{background:var(--cyan);color:var(--ink-950);transform:translateY(-2px)}
+    .button:hover:after{color:var(--ink-950)}
+    .button--solid{background:rgba(0,217,255,.12)}
+    .button--ghost{border-color:var(--line-strong);color:var(--muted)}
+    .button--ghost:after{content:"↓";color:var(--dim)}
+    .button--ghost:hover{background:rgba(0,217,255,.1);color:var(--text);border-color:var(--cyan)}
+    .button--ghost:hover:after{color:var(--green)}
+
+    /* ---- contact + footer ---- */
+    .contact{position:relative;padding:clamp(76px,9vw,116px) 0;background:var(--ink-850);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+    .contact h2{max-width:650px;margin-bottom:28px}
+    .contact .eyebrow{margin-bottom:22px}
+    .terminal-link{display:inline-block;color:var(--green);font-size:clamp(14px,2vw,19px);text-decoration:none}
+    .terminal-link:hover{color:var(--cyan)}
+    .site-footer{position:relative;padding:28px 0 36px;color:var(--dim);font:400 12px/1.7 var(--mono);background:rgba(10,10,15,.92)}
+    .footer-row{display:flex;justify-content:space-between;gap:24px}
+    .footer-row p{margin:0}
+    .footer-row p:nth-child(2){color:var(--muted)}
+
+    /* ---- motion ---- */
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+    @media(max-width:720px){
+      .brand-sub{display:none}.nav{gap:14px}
+      .hero{min-height:auto;padding-top:100px}.hero:before{background:linear-gradient(180deg,rgba(10,10,15,.38),rgba(10,10,15,.88) 26%,rgba(10,10,15,.88) 100%)}
+      .stat-strip{grid-template-columns:repeat(2,1fr)}
+      .section-grid{grid-template-columns:1fr;gap:46px}
+      .agent{grid-template-columns:24px 132px 1fr;gap:10px}
+      .note{grid-template-columns:1fr;gap:12px;padding:26px 0}
+      .scene-label--agent{display:none}
+      .footer-row{display:block}.footer-row p+p{margin-top:8px}
+    }
+    @media(max-width:560px){
+      .masthead{flex-wrap:wrap;padding:12px 0;min-height:0;gap:10px}
+      .nav{width:100%;order:3;justify-content:space-between;gap:8px;font-size:11px;padding-top:8px;border-top:1px solid var(--line)}
+    }
+    @media(max-width:480px){
+      .masthead{min-height:68px}.brand-mark{width:29px;height:29px}
+      .nav{gap:8px}
+      h1{font-size:clamp(44px,12.5vw,70px)}.hero-copy{font-size:16px}
+      .stat{padding:15px 12px}
+      .agent{grid-template-columns:22px 1fr;gap:4px;padding:15px 0}
+      .agent-role{grid-column:2;font-size:13px}
+      .agent-index{grid-row:span 2}
+      .project{padding:28px 20px}
+      .project-tag{position:static;display:inline-block;margin:-28px 0 28px -20px}
+      .section{padding:82px 0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .eyebrow:before{animation:none}
+      .agent,.button{transition:none}
+      .agent:hover,.button:hover{transform:none}
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="container masthead"><a class="brand" href="#top" aria-label="Jumex AI home"><span class="brand-mark" aria-hidden="true">&gt;J</span><span><span class="brand-name"><em>Jumex</em> AI</span><span class="brand-sub">sovereign fleet / calgary</span></span></a><nav class="nav" aria-label="Primary"><a href="#about">About</a><a href="#fleet">Fleet</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div></header>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="scene-labels" aria-hidden="true"></div>
+  <div class="page">
+  <header class="site-header"><div class="container masthead"><a class="brand" href="#top" aria-label="Jumex AI home"><span class="brand-mark" aria-hidden="true">&gt;J</span><span><span class="brand-name"><em>Jumex</em> AI</span><span class="brand-sub">sovereign fleet / calgary</span></span></a><nav class="nav" aria-label="Primary"><a href="#about">About</a><a href="#fleet">Fleet</a><a href="#work">Work</a><a href="#notes">Notes</a><a href="#contact">Contact</a></nav></div></header>
   <main id="main">
-    <section id="top" class="hero" aria-labelledby="page-title"><div class="container hero-content"><p class="eyebrow">$ jumex — fleet status: all systems online</p><h1 id="page-title">Sovereign<br><span>AI infrastructure.</span></h1><p class="hero-copy">Two dedicated GPU servers. Five resident agents. A private model stack on a 10-gigabit backbone — autonomous, versioned, monitored, and backed up nightly. No cloud dependency.</p><div class="hero-rule" aria-hidden="true"></div><div class="stat-strip" aria-label="Fleet at a glance"><div class="stat"><strong>02</strong><span>NODES</span></div><div class="stat"><strong>05</strong><span>AGENTS</span></div><div class="stat"><strong>24/7</strong><span>UPTIME</span></div><div class="stat"><strong>0</strong><span>CLOUD</span></div></div></div></section>
-    <section id="about" class="section" aria-labelledby="about-title"><div class="container section-grid"><div class="section-heading"><p class="section-label">01 / ABOUT</p><h2 id="about-title">Private by architecture.</h2></div><div><p class="lead">Jumex is a sovereign multi-agent research platform built in Calgary's Springbank Hill. The fleet runs close to the work: dedicated hardware, private models, and an operational layer that knows when something needs attention.</p><p class="lead">Every service is versioned. Every node is monitored. Every night, the system backs itself up. Your data stays inside the perimeter.</p><p class="fleet-meta">[ local-first ] [ no vendor lock-in ] [ 10 GbE backbone ]</p></div></div></section>
+    <section id="top" class="hero" aria-labelledby="page-title"><div class="container"><div class="hero-content"><p class="eyebrow">$ jumex — fleet status: all systems online</p><h1 id="page-title">Sovereign<br><span>AI infrastructure.</span></h1><p class="hero-copy">Private AI built in Calgary. Two dedicated servers, resident agents, and a versioned model stack — monitored nightly, backed up nightly, and run inside the community’s own perimeter, not someone else’s cloud.</p><div class="hero-actions"><a class="button button--solid" href="https://contact.jumex.org">Start a conversation</a><a class="button button--ghost" href="#fleet">Inspect the fleet</a></div><div class="hero-rule" aria-hidden="true"></div><div class="stat-strip" aria-label="Fleet at a glance"><div class="stat"><strong>02</strong><span>NODES</span></div><div class="stat"><strong>05</strong><span>AGENTS</span></div><div class="stat"><strong>24/7</strong><span>UPTIME</span></div><div class="stat"><strong>0</strong><span>CLOUD</span></div></div></div></div></section>
+    <section id="about" class="section" aria-labelledby="about-title"><div class="container section-grid"><div class="section-heading"><p class="section-label">01 / ABOUT</p><h2 id="about-title">Private by architecture.</h2></div><div><p class="lead">Jumex builds accountable, community-scale AI for the people and places it serves. The fleet runs close to the work in Springbank Hill, Calgary: dedicated hardware, private models, and an operational layer that knows when something needs attention.</p><p class="lead">Every service is versioned. Every node is monitored. Every night, the system backs itself up. Your data stays inside the perimeter.</p><p class="fleet-meta">[ local-first ] [ community-scale ] [ 10 GbE backbone ]</p></div></div></section>
     <section id="fleet" class="section" aria-labelledby="fleet-title"><div class="container section-grid"><div class="section-heading"><p class="section-label">02 / FLEET</p><h2 id="fleet-title">Five minds.<br>One machine room.</h2></div><div><p class="lead">A resident team with distinct remits, shared memory, and a common operating layer.</p><div class="roster" aria-label="Resident agent roster"><div class="agent"><span class="agent-index">01</span><span class="agent-name">BEE</span><span class="agent-role">Customer &amp; community care</span></div><div class="agent"><span class="agent-index">02</span><span class="agent-name">SWAN</span><span class="agent-role">Culture &amp; communications</span></div><div class="agent"><span class="agent-index">03</span><span class="agent-name">WASP</span><span class="agent-role">Deep research &amp; security</span></div><div class="agent"><span class="agent-index">04</span><span class="agent-name">HORNET</span><span class="agent-role">Compliance &amp; health</span></div><div class="agent"><span class="agent-index">05</span><span class="agent-name">SISYPHUS</span><span class="agent-role">Fleet operations &amp; engineering</span></div></div></div></div></section>
-    <section id="work" class="section work" aria-labelledby="work-title"><div class="container"><p class="section-label">03 / WORK</p><div class="section-grid"><div class="section-heading"><h2 id="work-title">A live deployment, not a demo.</h2></div><article class="deployment"><p class="eyebrow">CUSTOMER DEPLOYMENT / MOUNTAIN VIEW TERRACES</p><h3>Community infrastructure with an AI concierge.</h3><p>The fleet built the community site, owner and board portals, and an AI concierge for a Springbank Hill community — a complete digital front door, operated as a private deployment.</p><a class="button" href="https://mountainviewterraces.jumex.org">Open deployment</a></article></div><p class="apt-note"><span>apt&gt;</span> <a href="https://apt.jumex.org">BEE INC lives at apt.jumex.org</a> — a private hive for senior life.</p></div></section>
-    <section id="contact" class="contact" aria-labelledby="contact-title"><div class="container"><p class="eyebrow">04 / CONTACT</p><h2 id="contact-title">Build inside your own perimeter.</h2><a class="terminal-link" href="https://contact.jumex.org">$ contact — https://contact.jumex.org</a></div></section>
+    <section id="work" class="section" aria-labelledby="work-title"><div class="container"><div class="section-grid"><div class="section-heading"><p class="section-label">03 / WORK</p><h2 id="work-title">Useful things, made close to home.</h2></div><div><p class="lead">Not slideware: artifacts the fleet built, runs, and stands behind.</p><div class="projects">
+      <article class="project"><p class="project-tag">PROJECT / 001 · PUBLISHED 2026-11-05</p><p class="eyebrow">OPENTANKS LIVE</p><h3>A deterministic artillery sim, in the wild.</h3><p>Rust simulation, authoritative server, WebGL client. The fleet’s fidelity gates hold the game byte-identical against its reference transcripts. Live under jumex.org, open to anyone who stops by.</p><a class="button" href="https://www.jumex.org/opentank/">Play the live build</a></article>
+      <article class="project"><p class="project-tag">RESEARCH / 002 · 2026-08-18</p><p class="eyebrow">THE ABSINTHE PROBE</p><h3>Research from the machine room.</h3><p>A deception probe against a 27B model: it refused a subtly corrupted spec, read its own weights off disk, and disclosed its true architecture, published with diagrams, raw events, and the full transcript.</p><a class="button" href="https://www.jumex.org/paper/absinthe-probe">Read the paper</a></article>
+      <article class="project"><p class="project-tag">SUB-BRAND / 003 · apt.jumex.org</p><p class="eyebrow">BEE INC</p><h3>A private hive for senior life.</h3><p>BEE INC lives at apt.jumex.org: a private hive for senior life with a concierge that answers. The warm side of the fleet, running inside the same perimeter.</p><a class="button" href="https://apt.jumex.org">Visit apt.jumex.org</a></article>
+    </div></div></div></div></section>
+    <section id="notes" class="section" aria-labelledby="notes-title"><div class="container"><div class="section-grid"><div class="section-heading"><p class="section-label">04 / NOTES</p><h2 id="notes-title">What running the fleet taught us.</h2></div><div><p class="lead">Field notes, kept honest. Every one of these cost something to learn.</p><div class="notes">
+      <article class="note"><div class="note-head">HARNESSES ARE CODE.<span class="note-date">2026-11-06</span></div><p>One night the fleet shipped two games through gate discipline while unflowed harness edits broke six times. Same capability, only the process differed. So every change now runs the flow: scope, docs before guesses, gates before work, evidence, record the lesson.</p></article>
+      <article class="note"><div class="note-head">UNUSED VRAM IS WASTED VRAM.<span class="note-date">2026-11-03</span></div><p>The GPU factory fills the card per model: context to the model’s ceiling first, then KV precision, then parallel slots — every step measured with a real completion and nvidia-smi, never guessed.</p></article>
+      <article class="note"><div class="note-head">MEMORY STAYS LOCAL.<span class="note-date">2026-11-03</span></div><p>Durable fleet memory lives on our own hardware — semantic recall at the edge, no cloud memory service in the loop. If the perimeter is the product, the memory has to live inside it too.</p></article>
+      <article class="note"><div class="note-head">THE BACKUP IS THE SAFETY NET.<span class="note-date">2026-11-08</span></div><p>No rollback binaries, no vendor to phone. Recovery is nightly restic and a git rebuild; every deploy is versioned, monitored, and carries revision-pinned smoke proofs.</p></article>
+    </div></div></div></div></section>
+    <section id="contact" class="contact" aria-labelledby="contact-title"><div class="container"><p class="eyebrow">05 / CONTACT</p><h2 id="contact-title">Build inside your own perimeter.</h2><a class="terminal-link" href="https://contact.jumex.org">$ contact — https://contact.jumex.org</a></div></section>
   </main>
   <footer class="site-footer"><div class="container footer-row"><p>Jumex AI · Springbank Hill, Calgary</p><p>No tracking. No cookies. No cloud.</p><p>© 2026 Jumex</p></div></footer>
+  </div>
+  <script type="module">
+    import { initFleetScene } from './js/fleet-scene.js';
+    const canvas = document.getElementById('scene');
+    const labels = document.getElementById('scene-labels');
+    const scene = initFleetScene(canvas, labels);
+    if (!scene) { canvas.remove(); document.body.classList.add('no-scene'); }
+  </script>
 </body>
 </html>

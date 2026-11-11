@@ -47,7 +47,8 @@ EXTERNAL_ALLOW = (
     "www.jumex.org",
     "apt.jumex.org",
     "contact.jumex.org",
-    "mountainviewterraces.jumex.org",
+    # mountainviewterraces.jumex.org: MVT deployment card removed from the page
+    # "for now" (Mark, 2026-11-10). Re-add when the card returns.
     "www.w3.org",  # SVG namespace, not a fetched asset
 )
 SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "#")

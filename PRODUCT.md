@@ -1,0 +1,50 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+Static hand-authored HTML/CSS + ES modules + three.js vendored into the repo — no framework, no build step; the files are the deployable artifact (user decision 2026-11-10: "No-build + vendored three.js"). Served on nest under jumex.org (www.jumex.org; /opentank/ subpath live since 2026-11-05).
+
+## Users
+
+Neighbours and community boards weighing a private AI deployment inside their own perimeter (MVT is Customer #1, off-page "for now"); small organisations who want accountable AI without a cloud vendor; AI-curious visitors who stop by to see what a working local fleet looks like.
+
+## Product Purpose
+
+Public front door for Jumex AI — a Calgary company that runs sovereign, community-scale AI infrastructure on owned hardware. Success = a visitor understands within seconds what Jumex is, sees proof that the fleet is real and shipping, and starts a conversation.
+
+## Positioning
+
+Private AI built in Calgary: two dedicated servers, five resident agents, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter, not someone else's cloud. Proof over claims: published research, playable builds, and field notes from running the fleet — nothing a SaaS landing page could copy-paste.
+
+## Operating Context
+
+Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backbone; five agents (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, SISYPHUS fleet ops); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ) — no cloud services in the loop.
+
+## Capabilities and Constraints
+
+Three pages: index.html (this surface), contact.html (terminal contact form), apt.html (BEE INC sub-brand). Live contracts — contact.html POSTs https://contact.jumex.org/api/ingest/contact {text, source, priority, name, email, message}; apt.html chat POSTs https://contact.jumex.org/api/chat {message}; both schemas unbreakable. Guard: `python3 check.py` (link resolution, div balance, external-asset allow-list). No images; external runtime assets = Google Fonts only (brand allow-list) plus locally vendored three.js. WCAG 2.2 AA; prefers-reduced-motion honored. MVT deployment card removed from the page "for now" (user 2026-11-10) and may return. Open: whether Opentanks stays featured long-term (Mark's personal project).
+
+## Brand Commitments
+
+Dark, technical, sovereign terminal identity ("jumex" fleet profile): near-black ink ground (#0a0a0f), cyan #00d9ff → green #00ff88 signal, Space Grotesk / Inter / JetBrains Mono (Google Fonts), terminal voice ($ prompts, status lines, system metadata), "No tracking. No cookies. No cloud." Mark's voice edits 2026-11-10 are current copy direction ("accountable, community-scale AI"; "Private AI built in Calgary…"). Sub-brand exception: apt.html ONLY uses the warm amber BEE INC world (sanctioned 2026-10-10) — never restyle apt.html to fleet-ops tokens.
+
+## Evidence on Hand
+
+Absinthe Probe research bundle (papers/absinthe-probe/, 2026-08-18 — a model refused a subtly-corrupted model card and read its own GGUF metadata/tensors to disclose its true architecture); Opentanks Live published at www.jumex.org/opentank/ (2026-11-05); BEE INC hive at apt.jumex.org; MVT (Mountain View Terraces) community deployment — real but deliberately off-page for now; fleet field notes in ~/projects/fleet-control/memory/DECISIONS.md (harnesses-are-code gate discipline, GPU fill doctrine, local-first memory, nightly restic as the safety net). Absences that future work must not fabricate: no testimonials, no pricing, no customer logos, no benchmarks.
+
+## Product Principles
+
+1. Prove, don't claim — publish real artifacts (papers, playable builds, field notes).
+2. Sovereign by default — inference, memory, and data stay inside the perimeter.
+3. Evidence-based operations — measure, gate, record the lesson.
+4. Community-scale — built for neighbours and boards, not enterprise procurement.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA: keyboard-visible cyan focus, semantic landmarks and headings, no information by color alone, text legible over any scene (scrims), prefers-reduced-motion kills all animation and renders the scene as a still.

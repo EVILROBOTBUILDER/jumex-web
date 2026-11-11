@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-10T17:40:00-06:00",
+  "title": "Design System: Jumex AI Public Front Door",
+  "extensions": {
+    "colorMeta": {
+      "ink-950": { "role": "neutral", "displayName": "Ink Void", "canonical": "#0a0a0f", "tonalRamp": ["#0a0a0f", "#12121a", "#16161f", "#222222", "#2a2a33"] },
+      "ink-900": { "role": "neutral", "displayName": "Ink Panel", "canonical": "#12121a", "tonalRamp": ["#12121a", "#16161f"] },
+      "ink-850": { "role": "neutral", "displayName": "Ink Raised", "canonical": "#16161f", "tonalRamp": ["#16161f", "#222222"] },
+      "cyan": { "role": "primary", "displayName": "Signal Cyan", "canonical": "#00d9ff", "tonalRamp": ["#003642", "#00a6c2", "#00d9ff", "#7cecff"] },
+      "green": { "role": "accent", "displayName": "Signal Green", "canonical": "#00ff88", "tonalRamp": ["#003d1f", "#00c269", "#00ff88", "#8cffc4"] },
+      "text": { "role": "neutral", "displayName": "Ink Text", "canonical": "#e0e0e0", "tonalRamp": ["#e0e0e0", "#999999", "#9a9a9a"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Space Grotesk", "purpose": "Hero and section display only, 600–700, tracking ≥ -0.035em." },
+      "body": { "displayName": "Inter", "purpose": "All reading copy, 400–600, measure 65–75ch." },
+      "technical": { "displayName": "JetBrains Mono", "purpose": "Terminal voice: prompts, status lines, log labels, system metadata, buttons." }
+    },
+    "shadows": [
+      { "name": "status-dot-glow", "value": "0 0 10px rgba(0,255,136,.4)", "purpose": "Live status dot emission; the world is lit, not shadowed." },
+      { "name": "brand-inset", "value": "inset 0 0 14px rgba(0,217,255,.08)", "purpose": "Terminal mark interior glow." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "State transitions and hover lifts." },
+      { "name": "pulse-live", "value": "opacity 1→.4→1 + scale 1→.8→1 over 2.2s", "purpose": "Status-dot liveness; killed under prefers-reduced-motion." },
+      { "name": "scene-ambient", "value": "orbit drift, packet flow, grid scan pulse (WebGL, always-on)", "purpose": "The one authored motion moment; pauses on hidden tab, still frame under reduced motion." },
+      { "name": "pointer-answer", "value": "damped lerp .045 parallax; halo lerp .12 on raycast hover", "purpose": "Signature interaction: the room answers the pointer." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "560px" },
+      { "name": "md", "value": "720px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Terminal Button (solid)",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary external CTA; mono, cyan hairline, signal arrow.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Start a conversation</a>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border:1px solid var(--cyan,#00d9ff);border-radius:2px;background:rgba(0,217,255,.12);color:var(--text,#e0e0e0);font:500 11px/1 'JetBrains Mono',monospace;text-decoration:none;transition:background 180ms ease-out,color 180ms ease-out,transform 180ms ease-out}.ds-btn-solid:after{content:'↗';color:var(--green,#00ff88);font-size:15px}.ds-btn-solid:hover{background:var(--cyan,#00d9ff);color:#0a0a0f;transform:translateY(-2px)}.ds-btn-solid:hover:after{color:#0a0a0f}.ds-btn-solid:focus-visible{outline:2px solid var(--cyan,#00d9ff);outline-offset:4px}"
+    },
+    {
+      "name": "Terminal Button (ghost)",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary in-page action; subdued border, down-arrow glyph.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Inspect the fleet</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border:1px solid var(--line-strong,#2a2a33);border-radius:2px;color:var(--muted,#999);font:500 11px/1 'JetBrains Mono',monospace;text-decoration:none;transition:background 180ms ease-out,color 180ms ease-out,transform 180ms ease-out}.ds-btn-ghost:after{content:'↓';color:var(--dim,#9a9a9a);font-size:15px}.ds-btn-ghost:hover{background:rgba(0,217,255,.1);color:var(--text,#e0e0e0);border-color:var(--cyan,#00d9ff);transform:translateY(-2px)}.ds-btn-ghost:hover:after{color:var(--green,#00ff88)}.ds-btn-ghost:focus-visible{outline:2px solid var(--cyan,#00d9ff);outline-offset:4px}"
+    },
+    {
+      "name": "Project Panel",
+      "kind": "card",
+      "refersTo": "project-panel",
+      "description": "Shipped-work panel: corner metadata tag, mono eyebrow, display heading, proof copy, external CTA.",
+      "html": "<article class=\"ds-project\"><p class=\"ds-project-tag\">PROJECT / 001</p><p class=\"ds-project-eyebrow\">OPENTANKS LIVE</p><h3 class=\"ds-project-title\">A deterministic artillery sim, in the wild.</h3><p class=\"ds-project-copy\">Rust simulation, authoritative server, WebGL client.</p></article>",
+      "css": ".ds-project{position:relative;padding:clamp(28px,5vw,56px);border:1px solid var(--line-strong,#2a2a33);border-radius:4px;background:linear-gradient(135deg,rgba(22,22,31,.96),rgba(12,12,18,.96));font-family:Inter,system-ui,sans-serif;transition:border-color 180ms ease-out}.ds-project:hover{border-color:rgba(0,217,255,.35)}.ds-project-tag{position:absolute;top:0;right:0;margin:0;padding:12px 16px;color:var(--dim,#9a9a9a);font:400 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;border-bottom:1px solid var(--line,#222);border-left:1px solid var(--line,#222)}.ds-project-eyebrow{margin:0 0 22px;color:var(--muted,#999);font:400 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.04em}.ds-project-eyebrow:before{content:'';display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--green,#00ff88)}.ds-project-title{margin:0;color:var(--text,#e0e0e0);font:600 clamp(24px,3vw,34px)/1.1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.035em}.ds-project-copy{margin:20px 0 0;max-width:58ch;color:var(--muted,#999);font-size:16px;line-height:1.65}"
+    },
+    {
+      "name": "Field Note Entry",
+      "kind": "card",
+      "refersTo": "note-entry",
+      "description": "Field-note log row: green mono rule name, date stamp, body at 68ch.",
+      "html": "<article class=\"ds-note\"><div class=\"ds-note-head\">HARNESSES ARE CODE.<span class=\"ds-note-date\">2026-11-06</span></div><p class=\"ds-note-body\">Every change now runs the flow: scope, docs before guesses, gates before work, evidence, record the lesson.</p></article>",
+      "css": ".ds-note{padding:34px 0;border-bottom:1px solid var(--line,#222);font-family:Inter,system-ui,sans-serif}.ds-note-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;color:var(--green,#00ff88);font:600 13px/1.5 'JetBrains Mono',monospace;letter-spacing:.08em}.ds-note-date{color:var(--dim,#9a9a9a);font:400 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.04em}.ds-note-body{margin:12px 0 0;max-width:68ch;color:var(--muted,#999);font-size:16px;line-height:1.75}"
+    },
+    {
+      "name": "Stat Cell",
+      "kind": "chip",
+      "refersTo": "stat-cell",
+      "description": "Fleet-at-a-glance metadata cell; tabular numerals.",
+      "html": "<div class=\"ds-stat\"><strong>02</strong><span>NODES</span></div>",
+      "css": ".ds-stat{padding:18px 20px;border-top:1px solid var(--line,#222);background:rgba(10,10,15,.8);font:400 12px/1.6 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}.ds-stat strong{display:block;margin-bottom:5px;color:var(--text,#e0e0e0);font-size:17px;font-weight:500;letter-spacing:0}.ds-stat span{color:var(--dim,#9a9a9a);letter-spacing:.08em}"
+    },
+    {
+      "name": "Agent Roster Row",
+      "kind": "custom",
+      "refersTo": "agent-row",
+      "description": "Fleet roster row: index, status-dotted mono name, role; hover signal line.",
+      "html": "<div class=\"ds-agent\"><span class=\"ds-agent-index\">01</span><span class=\"ds-agent-name\">BEE</span><span class=\"ds-agent-role\">Customer &amp; community care</span></div>",
+      "css": ".ds-agent{display:grid;grid-template-columns:32px 150px 1fr;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line,#222);font-family:'JetBrains Mono',monospace;transition:background 180ms ease-out,transform 180ms ease-out}.ds-agent:hover{background:linear-gradient(90deg,rgba(0,217,255,.055),transparent 65%);transform:translateX(5px)}.ds-agent-index{color:var(--dim,#9a9a9a);font-size:11px}.ds-agent-name{color:var(--text,#e0e0e0);font-size:13px;font-weight:600;letter-spacing:.08em}.ds-agent-name:before{content:'';display:inline-block;width:6px;height:6px;margin:0 10px 2px 0;border-radius:50%;background:var(--green,#00ff88);box-shadow:0 0 10px rgba(0,255,136,.4)}.ds-agent-role{color:var(--muted,#999);font:400 14px/1.4 Inter,system-ui,sans-serif}"
+    },
+    {
+      "name": "Status Line",
+      "kind": "custom",
+      "refersTo": "status-line",
+      "description": "Terminal status eyebrow with live green dot.",
+      "html": "<p class=\"ds-status\">$ jumex — fleet status: all systems online</p>",
+      "css": ".ds-status{display:flex;align-items:center;gap:10px;margin:0;color:var(--green,#00ff88);font:400 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.04em}.ds-status:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green,#00ff88);box-shadow:0 0 0 3px rgba(0,255,136,.09)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Machine Room",
+    "overview": "jumex.org is a terminal connected to a machine room you can look into. A WebGL scene — grid floor in fog, two labeled node monoliths (DAM, NEST), five orbiting agent beacons, packets on the backbone — carries the first viewport and proves the fleet is alive; the terminal voice (dollar prompts, status lines, log-numbered sections, system metadata) structures everything a visitor reads. Copy is left-anchored and honest: proof (shipped work, published research, dated field notes) over claims. The room answers the pointer; the page never scroll-jacks.",
+    "keyCharacteristics": [
+      "Near-black ink ground lit by cyan-to-green signal light; the world is lit, not shadowed",
+      "Mono terminal grammar is the machine's voice, not decoration",
+      "Prove, don't claim: artifacts, playables, and dated field notes back every line",
+      "Sovereign by design: no images, no tracking, no runtime fetch beyond Google Fonts; three.js vendored locally",
+      "The scene is enhancement, never the only carrier of information — the page works without WebGL"
+    ],
+    "rules": [
+      { "name": "Signal Gradient Discipline", "body": "The cyan-to-green gradient is for the wordmark and selected display text only — never for body copy or UI chrome.", "section": "colors" },
+      { "name": "Terminal Voice", "body": "Mono is for prompts, labels, metadata, measurements and buttons — the machine speaking. Reading copy stays in Inter.", "section": "typography" },
+      { "name": "One Authored Moment", "body": "Motion lives in the scene's ambient life and the pointer answer. No scattered scroll-entrance effects on sections.", "section": "elevation" },
+      { "name": "World Over Floor", "body": "Where the craft floor and the pinned jumex world conflict (fonts, section log numbers, status dot, grid texture), the world wins and the drift is documented.", "section": "typography" }
+    ],
+    "dos": [
+      "Do keep text AA-legible over the scene with tonal scrims",
+      "Do honor prefers-reduced-motion with a still scene and no transforms",
+      "Do theme browser surfaces (selection, scrollbar, caret, focus) from the palette",
+      "Do keep every claim backed by a real artifact or dated fleet record"
+    ],
+    "donts": [
+      "Don't restyle apt.html — the BEE INC amber sub-brand (DESIGN.md §6) is sacrosanct",
+      "Don't add images or external runtime assets beyond Google Fonts",
+      "Don't scatter entrance animations or scroll-jack the scene",
+      "Don't fabricate testimonials, pricing, customers, or benchmarks"
+    ]
+  }
+}

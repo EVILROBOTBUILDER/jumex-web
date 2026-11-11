@@ -3,7 +3,7 @@ Static public front door for Jumex AI. Hand-authored HTML/CSS, no framework, no 
 
 stack = plain HTML + inline CSS · design tokens and rules documented in DESIGN.md
 build = none — the files in the repo ARE the deployable artifact
-install = none — there are no dependencies
+install = none — no install step; three.js is vendored in `vendor/` (MIT, see vendor/THREE-LICENSE.md)
 test = `python3 check.py` — no deps, no network: parses all 3 pages, resolves relative
        links, asserts both live contracts (endpoint + exact field names) are still
        intact, and rejects any external asset outside the sanctioned allow-list
@@ -11,7 +11,8 @@ test:live = `python3 check.py --live` — additionally probes that both API rout
        Sends no data on purpose: a POST-only route answers GET with 405, which proves
        the route is there without writing a test ticket into the real contact pipeline
 validation = `python3 check.py` exits 0
-files = index.html · apt.html · contact.html · papers/absinthe-probe/ (research bundle)
+files = index.html · js/fleet-scene.js · vendor/ (three.js) · apt.html · contact.html ·
+        papers/absinthe-probe/ (research bundle) · DESIGN.md · PRODUCT.md
 
 notes:
 - Keep DESIGN.md true. It is the contract for tokens, type, motion and a11y.
@@ -22,7 +23,9 @@ notes:
   The apt.html chat widget POSTs to https://contact.jumex.org/api/chat
   with body {message}. Both schemas are live contracts; changing either
   side alone breaks delivery.
-- No images and no external assets beyond Google Fonts, by design.
+- No images and no external assets beyond Google Fonts, by design. The 3D scene is
+  procedural (js/fleet-scene.js + vendored three.js in vendor/): no runtime fetch
+  leaves the page except the Google Fonts stylesheet.
 
 done = `python3 check.py` exits 0 (all three HTML files parse, no relative link is broken,
        both contracts intact) and DESIGN.md still matches the markup.

@@ -1,42 +1,42 @@
 # Jumex AI Public Front Door
 
 ## 0. Direction
-Dark, technical, sovereign. The page evolves the original Jumex fleet voice — a terminal connected to a living machine room — into a restrained, premium interface. The memorable moment is the hero's command-line status line resolving into a cyan-to-green signal across a deep grid.
+Dark, technical, sovereign — and now alive. The page is a living machine room you can look into: a WebGL scene (grid floor in fog, two labeled node monoliths, five orbiting agent beacons, packets on the backbone) carries the first viewport, while the terminal voice — `$` prompts, status lines, log-numbered sections, system metadata — structures everything a visitor reads. The memorable moment is the room breathing behind the words, and a beacon that wakes when you point at it. The 3D layer is the demo; the work and field notes below are the proof.
 
 ## 1. Tokens
 | Role | Token | Value | Usage |
 |---|---|---|---|
-| Deep surface | `--ink-950` | `#0a0a0f` | Page and hero background |
-| Panel | `--ink-900` | `#12121a` | Cards and roster surfaces |
-| Raised panel | `--ink-850` | `#16161f` | Deployment card and contact band |
+| Deep surface | `--ink-950` | `#0a0a0f` | Page, scene clear color, fog |
+| Scene mid-tone | `--ink-900` | `#12121a` | Scene monolith bodies (fleet-scene.js literal) |
+| Raised panel | `--ink-850` | `#16161f` | Project panels and contact band |
 | Border | `--line` / `--line-strong` | `#222` / `#2a2a33` | Hairlines and focus states |
 | Primary text | `--text` | `#e0e0e0` | Headings and essential copy |
 | Secondary text | `--muted` / `--dim` | `#999` / `#9a9a9a` | Supporting copy and metadata |
-| Signal | `--cyan` / `--green` | `#00d9ff` / `#00ff88` | Links, status, rules, key words |
+| Signal | `--cyan` / `--green` | `#00d9ff` / `#00ff88` | Links, status, rules, scene light |
 | Accent | `--signal` | `linear-gradient(110deg, #00d9ff, #00ff88)` | Wordmark and selected display text only |
 
 ## 2. Typography
-- Display: Space Grotesk, 600–700, tight tracking; fallback `system-ui, sans-serif`.
+- Display: Space Grotesk, 600–700, tracking ≥ -0.035em; fallback `system-ui, sans-serif`.
 - Body: Inter, 400–600; fallback `system-ui, sans-serif`.
 - Technical: JetBrains Mono, 400–600; fallback `'Courier New', monospace`.
-- Scale: 12px labels, 14–16px body, 18–22px lead, 48–88px hero display, 32–56px section display.
+- Scale: 9–11px micro labels (terminal metadata), 12px labels, 14–16px body, 17–21px lead, `clamp(52px, 8vw, 96px)` hero display, `clamp(36px, 5vw, 60px)` section display, `clamp(24px, 3vw, 34px)` panel headings. Body measure 65–75ch. Wide tracking (0.08em; 0.14em on scene tags) only on short uppercase labels.
 
-## 3. Layout & Motif
+## 3. Layout, motif & primitives
 - 4px base grid; max content width 1160px; responsive gutters 20–32px.
-- Subtle CSS grid/scanline texture stays behind content; no imagery or external assets.
-- Mono eyebrows, square terminal mark, thin signal rules, status dots, and explicit system metadata establish the fleet-ops language.
-- Panels use tonal elevation and 1px borders, not rounded consumer-SaaS cards. Radius: 2px small controls, 4px panels.
+- Content floats above the fixed scene on tonal scrims (section gradients from rgba(10,10,15,.6) to .9; hero: a 100° copy-side scrim). Text over the scene keeps AA contrast; the scene is never the only carrier of information.
+- Mono eyebrows, square terminal mark, thin signal rules, status dots, corner tags on panels (`PROJECT / 001 · …`) and explicit system metadata establish the fleet-ops language. Section log numbers (01 / …) are the machine-room's ordering.
+- Primitives: header/brand mark (terminal `>J` glyph, sticky scrim bar); status line (mono eyebrow, green live dot); hero CTA row (solid + ghost buttons, `↗` external / `↓` anchor); stat strip (4 cells, tabular numerals); agent roster (5 rows, hover signal line); project panel (corner tag + eyebrow + heading + copy + external CTA); field-note entry (green mono rule name + date + body at 68ch, hairline separated); contact band/footer. Panels use tonal elevation and 1px borders. Radius: 2px controls, 4px panels.
 
-## 4. Primitives & States
-- **Header / brand mark:** semantic header, bracketed `J` terminal glyph, anchor nav; hover and focus-visible states.
-- **Status line:** mono eyebrow with green live dot; pulse communicates live status and stops under reduced motion.
-- **Stat strip:** four equal metadata cells with labels and values; collapses to two columns on small screens.
-- **Agent roster:** five rows with mono agent name, status dot, and role; hover signal line only.
-- **Deployment card:** bordered panel with technical label, proof copy, and external CTA; hover uses transform only.
-- **Contact band / footer:** high-contrast terminal call to action and privacy statement.
+## 4. Scene layer (js/fleet-scene.js + vendor/three.js)
+- One fixed full-viewport canvas (`aria-hidden`), z-0; HTML content z-1; labels projected from world space into a fixed overlay that fades out with scroll.
+- Composition: grid floor (custom shader, distance fade + slow scan pulse) receding into `FogExp2` ink; two edge-lit rack monoliths — DAM (GPU FACTORY, deeper, cyan) and NEST (SERVICES, nearer, green) — flanking the center-right; five agent beacons (additive glow sprites) on elliptical orbits with faint orbit rings; a backbone beam (cyan→green additive shader) with packet points riding it; dust field for depth.
+- Labels: DAM/NEST tags always at ~0.8 opacity; beacon labels (`NAME + role`) appear only on hover.
+- Motion grammar (the one authored moment): ambient life only — orbit drift, packet flow, breathing status strips, grid scan. Signature interaction: the room answers the pointer — damped camera parallax and raycast hover that wakes a beacon's halo and label. Scroll dollies the camera up/back and fades the label layer; no scroll hijacking.
+- Performance: DPR capped at 2 (1.5 on coarse/small), reduced particle counts on small screens, rAF paused on hidden tab, raycast hover desktop-only.
+- Failure: WebGL absent → canvas removed; the CSS grid texture (`body:before`) remains and the page is fully usable.
 
-## 5. Accessibility & Motion
-WCAG 2.2 AA target. Skip link, landmarks, one `main`, named nav, semantic headings, keyboard-visible cyan focus outline, touch-safe links, and no information conveyed by color alone. `prefers-reduced-motion` removes pulse, reveal, smooth scrolling, and hover transforms. No theme toggle: dark is the identity.
+## 5. Accessibility & motion
+WCAG 2.2 AA target. Skip link, landmarks, one `main`, named nav, semantic headings, keyboard-visible cyan focus outline, touch-safe links (nav wraps to its own row ≤560px), and no information conveyed by color or by the scene alone. `prefers-reduced-motion` renders the scene as one still frame (no loop, no parallax) and removes pulse, hover transforms and smooth scrolling. Browser surfaces (selection, scrollbar, caret) themed from the palette. No theme toggle: dark is the identity.
 
 ## 6. Sub-brand exception — BEE INC (apt.html ONLY)
 Sanctioned 2026-10-10 (critique verdict: intentional warm consumer sub-brand, previously undocumented drift). Scope is strictly `apt.html`; no other page may use these tokens. NEVER restyle apt.html to the fleet-ops cyan/green system — the warm world is the approved direction for this page.
