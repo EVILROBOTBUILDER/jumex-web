@@ -12,15 +12,15 @@ Static hand-authored HTML/CSS + ES modules + three.js vendored into the repo —
 
 ## Users
 
-Neighbours and community boards weighing a private AI deployment inside their own perimeter (MVT is Customer #1, off-page "for now"); small organisations who want accountable AI without a cloud vendor; AI-curious visitors who stop by to see what a working local fleet looks like.
+Homeowners and families who want a private assistant without an account; small businesses (2–50 staff) with client documents that should not go to a cloud chatbot; community organisations — condo boards, nonprofits, co-ops — holding member data that deserves a local home. Also AI-curious visitors who stop by to see what a working local fleet looks like.
 
 ## Product Purpose
 
-Public front door for Jumex AI — a Calgary company that runs sovereign, community-scale AI infrastructure on owned hardware. Success = a visitor understands within seconds what Jumex is, sees proof that the fleet is real and shipping, and starts a conversation.
+Public front door for Jumex AI — a Calgary company that designs, installs, and supports private AI on hardware the customer owns. The fleet is the proof that the shape works. Success = a visitor understands within seconds what Jumex does, sees proof that the fleet is real and shipping, and starts a conversation about their own room.
 
 ## Positioning
 
-Private AI built in Calgary: two dedicated servers, five resident agents, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter, not someone else's cloud. Proof over claims: published research, playable builds, and field notes from running the fleet — nothing a SaaS landing page could copy-paste.
+Local AI implementation built in Calgary: two dedicated servers, five resident agents, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter. The same shape is installed for homes, small businesses, and community organisations, scoped in writing and handed over with documentation. Proof over claims: published research, playable builds, and field notes from running the fleet — nothing a SaaS landing page could copy-paste.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backb
 
 ## Capabilities and Constraints
 
-Three pages: index.html (this surface), contact.html (terminal contact form), apt.html (BEE INC sub-brand). Live contracts — contact.html POSTs https://contact.jumex.org/api/ingest/contact {text, source, priority, name, email, message}; apt.html chat POSTs https://contact.jumex.org/api/chat {message}; both schemas unbreakable. Guard: `python3 check.py` (link resolution, div balance, external-asset allow-list). No images; external runtime assets = Google Fonts only (brand allow-list) plus locally vendored three.js. WCAG 2.2 AA; prefers-reduced-motion honored. MVT deployment card removed from the page "for now" (user 2026-11-10) and may return. Open: whether Opentanks stays featured long-term (Mark's personal project).
+Four pages: index.html (front door), services.html (the offer, ownership, engagement models), contact.html (terminal contact form), apt.html (BEE INC sub-brand). Service plan and honest boundaries in docs/SERVICE-PLAN.md. Live contracts — contact.html POSTs https://contact.jumex.org/api/ingest/contact {text, source, priority, name, email, message}; apt.html chat POSTs https://contact.jumex.org/api/chat {message}; both schemas unbreakable. Guard: `python3 check.py` (link resolution, div balance, external-asset allow-list). No images; external runtime assets = Google Fonts only (brand allow-list) plus locally vendored three.js. WCAG 2.2 AA; prefers-reduced-motion honored. MVT deployment card removed from the page "for now" (user 2026-11-10) and may return. Open: whether Opentanks stays featured long-term (Mark's personal project).
 
 ## Brand Commitments
 
@@ -36,7 +36,7 @@ Dark, technical, sovereign terminal identity ("jumex" fleet profile): near-black
 
 ## Evidence on Hand
 
-Absinthe Probe research bundle (papers/absinthe-probe/, 2026-08-18 — a model refused a subtly-corrupted model card and read its own GGUF metadata/tensors to disclose its true architecture); Opentanks Live published at www.jumex.org/opentank/ (2026-11-05); BEE INC hive at apt.jumex.org; MVT (Mountain View Terraces) community deployment — real but deliberately off-page for now; fleet field notes in ~/projects/fleet-control/memory/DECISIONS.md (harnesses-are-code gate discipline, GPU fill doctrine, local-first memory, nightly restic as the safety net). Absences that future work must not fabricate: no testimonials, no pricing, no customer logos, no benchmarks.
+Absinthe Probe research bundle (papers/absinthe-probe/, 2026-08-18 — a model refused a subtly-corrupted model card and read its own GGUF metadata/tensors to disclose its true architecture); Opentanks Live published at www.jumex.org/opentank/ (2026-11-05); BEE INC hive at apt.jumex.org; MVT (Mountain View Terraces) community deployment — real but deliberately off-page for now; fleet field notes in ~/projects/fleet-control/memory/DECISIONS.md (harnesses-are-code gate discipline, GPU fill doctrine, local-first memory, nightly restic as the safety net). Absences that future work must not fabricate: no testimonials, no customer logos, no benchmarks, no market-rate claims. Indicative starting ranges on services.html are authored by us, labelled as indicative, and are not a quote (2026-12-04 repositioning).
 
 ## Product Principles
 
