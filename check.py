@@ -40,10 +40,9 @@ CONTRACTS = {
     },
 }
 
-# AGENTS.md: "No images and no external assets beyond Google Fonts, by design."
+# Fonts are self-hosted (fonts/fonts.css + woff2); og-image.png is the only
+# image. No external runtime assets beyond the allow-list below, by design.
 EXTERNAL_ALLOW = (
-    "fonts.googleapis.com",
-    "fonts.gstatic.com",
     "www.jumex.org",
     "apt.jumex.org",
     "contact.jumex.org",

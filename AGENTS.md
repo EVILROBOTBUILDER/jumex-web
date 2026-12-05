@@ -31,9 +31,14 @@ notes:
   Chat is a single guarded call to the small Qwen4 lane; when it is busy the API
   returns {"reply":null,"fallback":true} and the page offers the lead form.
   Interview and lead capture never depend on the model. Rate limit 5/min/IP.
-- No images and no external assets beyond Google Fonts, by design. The 3D scene is
-  procedural (js/fleet-scene.js + vendored three.js in vendor/): no runtime fetch
-  leaves the page except the Google Fonts stylesheet.
+- Fonts are self-hosted in `fonts/` (latin variable woff2, same families/weights
+  as the former Google Fonts links); `og-image.png` (1200x630) is the only image.
+  No external runtime assets beyond the contact/apt POST endpoints above, by
+  design. The 3D scene is procedural (js/fleet-scene.js + vendored three.js in
+  vendor/).
+- Contact/apt fetches send `X-Concierge-Token` (public abuse gate, not secret
+  auth — see `chat-relay.py` in fleet-control). The contact success check accepts
+  the relay's `{"ok":true}` response (`d.ok || d.success`).
 
 done = `python3 check.py` exits 0 (all seven HTML files parse, no relative link is broken,
        both contracts intact) and DESIGN.md still matches the markup.
