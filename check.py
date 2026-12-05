@@ -40,8 +40,9 @@ CONTRACTS = {
     },
 }
 
-# Fonts are self-hosted (fonts/fonts.css + woff2); og-image.png is the only
-# image. No external runtime assets beyond the allow-list below, by design.
+# Fonts are self-hosted (fonts/fonts.css + woff2); photographs are local in
+# img/ and og-image.png is the social card. No external runtime assets beyond
+# the allow-list below, by design.
 EXTERNAL_ALLOW = (
     "www.jumex.org",
     "apt.jumex.org",

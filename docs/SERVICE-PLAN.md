@@ -11,10 +11,11 @@ neighbour, it does not belong on the page either.
 **Jumex designs, installs, and supports private AI systems that run on hardware the
 customer controls.**
 
-The fleet is the proof, not the product. jumex.org has shown since 2026 that two
-owned nodes, five resident agents, local memory, and nightly backups can run real
-work in a Calgary basement. The business is now to put that same shape — smaller,
-quieter, and documented — into a home, a shop, or a community office.
+The fleet is the reference, not the product. jumex.org has shown since 2026 that a
+local stack — current-generation accelerators, a resident agent team, local memory,
+and nightly backups — can run real work in a Calgary office. The business is to put
+that same architecture — right-sized, quiet, and documented — into a home, a shop,
+or a community office.
 
 What we are:
 
@@ -163,10 +164,10 @@ data, no "contact us to export your own files".
 
 Only what exists, with dates:
 
-- **The fleet itself:** two dedicated nodes (dam, GPU factory; nest, services) on a
-  10 GbE backbone, five resident agents with distinct remits, a versioned model
-  stack, nightly restic backups, revision-pinned deploys with smoke proofs, and
-  durable local memory; cloud models only on explicit written instruction (PRODUCT.md, 2026-11).
+- **The fleet itself:** local inference on current-generation accelerators, a
+  resident agent team with distinct remits, a versioned model stack, nightly
+  restic backups, revision-pinned deploys with smoke proofs, and durable local
+  memory; cloud models only on explicit written instruction (PRODUCT.md, 2026-12).
 - **Absinthe Probe** (2026-08-18): a 27B model refused a subtly corrupted model
   card, read its own GGUF metadata and tensors, and disclosed its true architecture;
   published with diagrams, raw events, and the full transcript at

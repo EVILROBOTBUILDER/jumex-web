@@ -16,19 +16,19 @@ Homeowners and families who want a private assistant without an account; small b
 
 ## Product Purpose
 
-Public front door for Jumex AI Fleet — a Springbank Hill, Alberta company that designs, installs, and supports private AI on hardware the customer owns. The fleet is the proof that the shape works. Success = a visitor understands within seconds what Jumex does, sees proof that the fleet is real and shipping, and starts a conversation about their own room.
+Public front door for Jumex AI Fleet — a Springbank Hill, Alberta company that designs, installs, and supports private AI on hardware the customer owns. Success = a visitor understands within seconds what Jumex does, sees current-generation reference builds and real shipped work, and starts a conversation about their own room.
 
 ## Positioning
 
-Local AI implementation built in Calgary: two dedicated servers, five resident agents, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter. The same shape is installed for homes, small businesses, and community organisations, scoped in writing and handed over with documentation. Proof over claims: published research, playable builds, and field notes from running the fleet — nothing a SaaS landing page could copy-paste.
+Local AI implementation built in Calgary: current-generation accelerators, a resident agent team, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter. The same architecture is installed for homes, small businesses, and community organisations, scoped in writing and handed over with documentation. Proof over claims: published research, playable builds, and field notes — nothing a SaaS landing page could copy-paste.
 
 ## Operating Context
 
-Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backbone; five agents (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, SISYPHUS fleet ops); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ); cloud models only on explicit written instruction.
+Machine room operating local inference on current-generation accelerators; a resident agent team (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, SISYPHUS fleet ops); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ); cloud models only on explicit written instruction.
 
 ## Capabilities and Constraints
 
-Four pages: index.html (front door), services.html (the offer, ownership, engagement models), contact.html (terminal contact form), apt.html (BEE INC sub-brand). Service plan and honest boundaries in docs/SERVICE-PLAN.md. Live contracts — contact.html POSTs https://contact.jumex.org/api/ingest/contact {text, source, priority, name, email, message}; apt.html chat POSTs https://contact.jumex.org/api/chat {message}; both schemas unbreakable. Guard: `python3 check.py` (link resolution, div balance, external-asset allow-list). No images except og-image.png; fonts self-hosted in fonts/ (no external runtime assets) plus locally vendored three.js. WCAG 2.2 AA; prefers-reduced-motion honored. MVT deployment card removed from the page "for now" (user 2026-11-10) and may return. Open: whether Opentanks stays featured long-term (Mark's personal project).
+Seven pages: index.html (front door), services.html (the offer, ownership, engagement models), hardware.html (four-tier continuum), contact.html (terminal contact form), sandbox.html (live sandbox), backroom.html (dev log and campaign desk), apt.html (BEE INC sub-brand). Service plan and honest boundaries in docs/SERVICE-PLAN.md. Live contracts — contact.html POSTs https://contact.jumex.org/api/ingest/contact {text, source, priority, name, email, message}; apt.html chat POSTs https://contact.jumex.org/api/chat {message}; both schemas unbreakable. Guard: `python3 check.py` (link resolution, div balance, external-asset allow-list). Three local photographs in `img/` (rack hero, rack detail, office view) plus og-image.png; fonts self-hosted in fonts/ (no external runtime assets) plus locally vendored three.js (retained, not currently loaded). WCAG 2.2 AA; prefers-reduced-motion honored. MVT deployment card removed from the page "for now" (user 2026-11-10) and may return. Open: whether Opentanks stays featured long-term (Mark's personal project).
 
 ## Brand Commitments
 
@@ -47,4 +47,4 @@ Absinthe Probe research bundle (papers/absinthe-probe/, 2026-08-18 — a model r
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA: keyboard-visible cyan focus, semantic landmarks and headings, no information by color alone, text legible over any scene (scrims), prefers-reduced-motion kills all animation and renders the scene as a still.
+WCAG 2.2 AA: keyboard-visible cyan focus, semantic landmarks and headings, no information by color alone, text legible over the hero photograph (scrims), prefers-reduced-motion kills all animation; the hero photograph is static.

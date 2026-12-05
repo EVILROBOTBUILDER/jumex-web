@@ -14,8 +14,8 @@ invented. Uploads and account claims are Chair actions and have not been perform
 | # | Pillar | What it says | What it never says |
 |---|---|---|---|
 | 01 | **Private by architecture** | Inference, documents, memory and backups stay inside the customer's perimeter by default. | "100% secure", "unhackable", "zero risk". |
-| 02 | **Operated, not resold** | The fleet runs the same shape it installs: owned nodes, monitoring, nightly restic, restore proofs. | That a customer deployment has been benchmarked. |
-| 03 | **Hardware honesty** | Edge and single-GPU are proven on the fleet; multi-GPU and racks are architecture/consulting scope. | That a rack or multi-GPU system is already deployed. |
+| 02 | **Operated, not resold** | The fleet runs the same architecture it installs: current-generation accelerators, monitoring, nightly restic, restore proofs. | That a customer deployment has been benchmarked. |
+| 03 | **Reference and scoped builds** | Edge and workstation are defined reference builds; multi-GPU and rack-scale are engineered and scoped per site. | That a rack or multi-GPU system is deployed at a named customer. |
 | 04 | **Proof over claims** | Publish artifacts and command output, or mark the fact UNKNOWN. | Invented accuracy, throughput, customer logos or funding. |
 | 05 | **The back room** | Dev-log lessons from running the fleet; what broke and what it cost. | A press release dressed as a field note. |
 
@@ -55,10 +55,10 @@ them**. Do not publish an unverified handle or email.
 | Platform | Bio / tagline | Primary CTA |
 |---|---|---|
 | **LinkedIn** | Private AI infrastructure on customer-owned hardware. Local models, local data, operated by the people who built it. | Book a 30-minute conversation. |
-| **X** | Private AI infrastructure. Two owned GPU nodes, local-first, no cloud by default. Local models, local data. Springbank Hill, Alberta. | Read the hardware map: jumex.org/hardware.html |
+| **X** | Private AI infrastructure. Local-first, no cloud by default. Local models, local data, current-generation hardware. Springbank Hill, Alberta. | Read the hardware map: jumex.org/hardware.html |
 | **YouTube** | Private AI infrastructure on owned hardware. Local models, local data, operated in Alberta and British Columbia. | Watch the demo, then scope a project. |
-| **Twitch** | Private AI builds, live. Two owned GPU nodes, local-first, no cloud by default. Local models on hardware we control. Springbank Hill, Alberta. | Ask in chat; scope a project after the stream. |
-| **Instagram** | Private AI infrastructure. 2 owned GPU nodes · local-first, no cloud by default. Local models, local data. Springbank Hill, AB. | Link in bio: jumex.org |
+| **Twitch** | Private AI builds, live. Local-first, no cloud by default. Local models on current-generation hardware. Springbank Hill, Alberta. | Ask in chat; scope a project after the stream. |
+| **Instagram** | Private AI infrastructure. Local-first, no cloud by default. Local models, local data. Springbank Hill, AB. | Link in bio: jumex.org |
 
 Shared CTA variants: "Book a 30-minute conversation", "Try the live sandbox",
 "See the hardware continuum". No fake scarcity, no guaranteed outcomes.
@@ -96,13 +96,14 @@ Shared CTA variants: "Book a 30-minute conversation", "Try the live sandbox",
 
 ## 6. Claims boundary
 
-- **Proven:** the fleet runs two owned nodes — an RTX 4090 24 GB inference node
-  and an RTX 2080 Ti 11 GB services node — with local models, nightly restic
-  backups, and a monitored operating layer.
+- **Reference builds:** edge and workstation are defined reference builds from
+  current-generation accelerators, with local models, nightly restic backups,
+  and a monitored operating layer.
 - **Not claimed:** customer deployments, accuracy or throughput benchmarks,
-  multi-GPU installs, rack-scale installs, revenue, headcount, or market share.
-- **Scope, not proof:** multi-GPU and rack-scale work is architecture and
-  consulting scope. Campaign copy must keep that distinction.
+  revenue, headcount, or market share.
+- **Engineered, not resold:** multi-GPU and rack-scale work is architecture,
+  build and consulting scope. Campaign copy describes the engineering, never an
+  invented site.
 - **Regulated work:** finance content says the customer's compliance review and a
   written agreement come first; no accuracy percentage is promised.
 

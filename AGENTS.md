@@ -3,7 +3,7 @@ Static public front door for Jumex AI Fleet. Hand-authored HTML/CSS, no framewor
 
 stack = plain HTML + inline CSS · design tokens and rules documented in DESIGN.md
 build = none — the files in the repo ARE the deployable artifact
-install = none — no install step; three.js is vendored in `vendor/` (MIT, see vendor/THREE-LICENSE.md)
+install = none — no install step; three.js is vendored in `vendor/` (MIT, see vendor/THREE-LICENSE.md) but no page loads it since 2026-12-05
 test = `python3 check.py` — no deps, no network: parses all 7 pages, resolves relative
        links, asserts both live contracts (endpoint + exact field names) are still
        intact, and rejects any external asset outside the sanctioned allow-list
@@ -12,8 +12,9 @@ test:live = `python3 check.py --live` — additionally probes that both API rout
        the route is there without writing a test ticket into the real contact pipeline
 validation = `python3 check.py` exits 0
 files = index.html · services.html · hardware.html · sandbox.html · js/fleet-scene.js ·
-        vendor/ (three.js) · apt.html · contact.html · backroom.html ·
+        vendor/ (three.js) · img/ (3 photographs) · apt.html · contact.html · backroom.html ·
         backend/ (webai service) · docs/SERVICE-PLAN.md · docs/CAMPAIGN-MATRIX.md ·
+        docs/DREAM-RACK-POSITIONING-2026-12-05.md ·
         papers/absinthe-probe/ (research bundle) · DESIGN.md · PRODUCT.md
 
 notes:
@@ -32,10 +33,15 @@ notes:
   returns {"reply":null,"fallback":true} and the page offers the lead form.
   Interview and lead capture never depend on the model. Rate limit 5/min/IP.
 - Fonts are self-hosted in `fonts/` (latin variable woff2, same families/weights
-  as the former Google Fonts links); `og-image.png` (1200x630) is the only image.
-  No external runtime assets beyond the contact/apt POST endpoints above, by
-  design. The 3D scene is procedural (js/fleet-scene.js + vendored three.js in
-  vendor/).
+  as the former Google Fonts links). Photographs live in `img/`: `hero-rack.jpg`
+  (index hero, 1527x654), `rack-detail.jpg` (hardware first section, 1333x750),
+  `office-view.jpg` (services figure, 1527x654); `og-image.png` (1200x630) is the
+  social card. All local — no external image host. Photos are illustrative
+  reference builds, not a claimed customer site: alt text describes the picture
+  and never claims ownership. No external runtime assets beyond the contact/apt
+  POST endpoints above, by design. `js/fleet-scene.js` + vendored three.js are
+  retained but no longer loaded by any page (hero is a photograph since
+  2026-12-05).
 - Contact/apt fetches send `X-Concierge-Token` (public abuse gate, not secret
   auth — see `chat-relay.py` in fleet-control). The contact success check accepts
   the relay's `{"ok":true}` response (`d.ok || d.success`).
