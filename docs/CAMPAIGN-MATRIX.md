@@ -55,10 +55,10 @@ them**. Do not publish an unverified handle or email.
 | Platform | Bio / tagline | Primary CTA |
 |---|---|---|
 | **LinkedIn** | Private AI infrastructure on customer-owned hardware. Local models, local data, operated by the people who built it. | Book a 30-minute conversation. |
-| **X** | Private AI infrastructure. Two owned GPU nodes, zero cloud. Local models, local data. Calgary area. | Read the hardware map: jumex.org/hardware.html |
+| **X** | Private AI infrastructure. Two owned GPU nodes, local-first, no cloud by default. Local models, local data. Springbank Hill, Alberta. | Read the hardware map: jumex.org/hardware.html |
 | **YouTube** | Private AI infrastructure on owned hardware. Local models, local data, operated in Alberta and British Columbia. | Watch the demo, then scope a project. |
-| **Twitch** | Private AI builds, live. Two owned GPU nodes, zero cloud. Local models on hardware we control. Calgary area. | Ask in chat; scope a project after the stream. |
-| **Instagram** | Private AI infrastructure. 2 owned GPU nodes · 0 cloud. Local models, local data. Springbank Hill, AB. | Link in bio: jumex.org |
+| **Twitch** | Private AI builds, live. Two owned GPU nodes, local-first, no cloud by default. Local models on hardware we control. Springbank Hill, Alberta. | Ask in chat; scope a project after the stream. |
+| **Instagram** | Private AI infrastructure. 2 owned GPU nodes · local-first, no cloud by default. Local models, local data. Springbank Hill, AB. | Link in bio: jumex.org |
 
 Shared CTA variants: "Book a 30-minute conversation", "Try the live sandbox",
 "See the hardware continuum". No fake scarcity, no guaranteed outcomes.

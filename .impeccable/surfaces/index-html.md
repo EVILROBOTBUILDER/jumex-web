@@ -19,7 +19,7 @@ OWN-WORLD: Near-black ink ground #0a0a0f lit by cyan #00d9ff → green #00ff88 s
 
 STORY: A visitor sees two machines and five minds running in Calgary, believes it because real artifacts back it, and starts a conversation.
 
-FIRST VIEWPORT: Full-bleed scene behind left-anchored copy — grid floor receding to fog, DAM/NEST monoliths flanking center-right, five beacons orbiting, packets on the beam. H1 "Sovereign AI infrastructure." at display scale, Mark's hero copy, stat strip (02 NODES / 05 AGENTS / 24-7 UPTIME / 0 CLOUD) along the bottom edge, primary CTA "Start a conversation" visible and working. The scene drifts under damped mouse parallax.
+FIRST VIEWPORT: Full-bleed scene behind left-anchored copy — grid floor receding to fog, DAM/NEST monoliths flanking center-right, five beacons orbiting, packets on the beam. H1 "Sovereign AI infrastructure." at display scale, Mark's hero copy, stat strip (02 NODES / 05 AGENTS / 24-7 MONITORED / LOCAL BY DEFAULT) along the bottom edge, primary CTA "Start a conversation" visible and working. The scene drifts under damped mouse parallax.
 
 FORM: Interactive WebGL machine-room scene — code-led (no comp). Form list position 1 (1 interactive WebGL scene, 2 scroll-driven camera story, 3 static hero art). Seed key: machine-room-live. Signature interaction: the room answers the pointer — parallax drift plus raycast hover on agent beacons waking their halo and label. Motion grammar: one ambient life (orbit drift, packet flow, slow scan pulse) always on; scroll dims and dollies the camera; reduced-motion renders one still frame.
 

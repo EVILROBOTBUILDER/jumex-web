@@ -1,6 +1,6 @@
 # Service Plan — Local AI Implementation
 
-Jumex AI · Springbank Hill, Calgary · draft 2026-12-04
+Jumex AI Fleet · Springbank Hill, Alberta · draft 2026-12-04
 
 This is the working plan behind `services.html`. It is written to be readable by a
 customer as well as by us: if a sentence here would embarrass us in front of a
@@ -166,7 +166,7 @@ Only what exists, with dates:
 - **The fleet itself:** two dedicated nodes (dam, GPU factory; nest, services) on a
   10 GbE backbone, five resident agents with distinct remits, a versioned model
   stack, nightly restic backups, revision-pinned deploys with smoke proofs, and
-  durable local memory — no cloud service in the loop (PRODUCT.md, 2026-11).
+  durable local memory; cloud models only on explicit written instruction (PRODUCT.md, 2026-11).
 - **Absinthe Probe** (2026-08-18): a 27B model refused a subtly corrupted model
   card, read its own GGUF metadata and tensors, and disclosed its true architecture;
   published with diagrams, raw events, and the full transcript at

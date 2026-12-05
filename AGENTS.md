@@ -1,5 +1,5 @@
 # jumex-web
-Static public front door for Jumex AI. Hand-authored HTML/CSS, no framework, no build.
+Static public front door for Jumex AI Fleet. Hand-authored HTML/CSS, no framework, no build.
 
 stack = plain HTML + inline CSS · design tokens and rules documented in DESIGN.md
 build = none — the files in the repo ARE the deployable artifact

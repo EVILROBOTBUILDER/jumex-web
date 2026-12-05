@@ -16,7 +16,7 @@ Homeowners and families who want a private assistant without an account; small b
 
 ## Product Purpose
 
-Public front door for Jumex AI — a Calgary company that designs, installs, and supports private AI on hardware the customer owns. The fleet is the proof that the shape works. Success = a visitor understands within seconds what Jumex does, sees proof that the fleet is real and shipping, and starts a conversation about their own room.
+Public front door for Jumex AI Fleet — a Springbank Hill, Alberta company that designs, installs, and supports private AI on hardware the customer owns. The fleet is the proof that the shape works. Success = a visitor understands within seconds what Jumex does, sees proof that the fleet is real and shipping, and starts a conversation about their own room.
 
 ## Positioning
 
@@ -24,7 +24,7 @@ Local AI implementation built in Calgary: two dedicated servers, five resident a
 
 ## Operating Context
 
-Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backbone; five agents (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, SISYPHUS fleet ops); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ) — no cloud services in the loop.
+Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backbone; five agents (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, SISYPHUS fleet ops); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ); cloud models only on explicit written instruction.
 
 ## Capabilities and Constraints
 
@@ -32,7 +32,7 @@ Four pages: index.html (front door), services.html (the offer, ownership, engage
 
 ## Brand Commitments
 
-Dark, technical, sovereign terminal identity ("jumex" fleet profile): near-black ink ground (#0a0a0f), cyan #00d9ff → green #00ff88 signal, Space Grotesk / Inter / JetBrains Mono (Google Fonts), terminal voice ($ prompts, status lines, system metadata), "No tracking. No cookies. No cloud." Mark's voice edits 2026-11-10 are current copy direction ("accountable, community-scale AI"; "Private AI built in Calgary…"). Sub-brand exception: apt.html ONLY uses the warm amber BEE INC world (sanctioned 2026-10-10) — never restyle apt.html to fleet-ops tokens.
+Dark, technical, sovereign terminal identity ("jumex" fleet profile): near-black ink ground (#0a0a0f), cyan #00d9ff → green #00ff88 signal, Space Grotesk / Inter / JetBrains Mono (Google Fonts), terminal voice ($ prompts, status lines, system metadata), "No tracking. No cookies. Local-first." Mark's voice edits 2026-11-10 are current copy direction ("accountable, community-scale AI"; "Private AI built in Calgary…"). Sub-brand exception: apt.html ONLY uses the warm amber BEE INC world (sanctioned 2026-10-10) — never restyle apt.html to fleet-ops tokens.
 
 ## Evidence on Hand
 
