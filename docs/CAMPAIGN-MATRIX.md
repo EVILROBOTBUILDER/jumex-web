@@ -113,7 +113,7 @@ Shared CTA variants: "Book a 30-minute conversation", "Try the live sandbox",
 | Platform banners and avatar | `fleet-control/brand/social/` | Built; not uploaded |
 | Video corner bug / watermark | `fleet-control/brand/watermark/` | Built; not applied to a cut |
 | Handles and account ownership | — | UNKNOWN until the Chair claims them |
-| Contact email for profiles | `hello@jumex.org` | UNVERIFIED; Chair must confirm |
+| Contact email for profiles | `bee@jumex.org` | Chair-ordered public contact (2026-12-05) |
 | Launch dates | this file §3 | Draft calendar; not scheduled |
 
 ## 8. Verification

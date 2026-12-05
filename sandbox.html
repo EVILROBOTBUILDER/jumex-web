@@ -187,7 +187,7 @@
           <li><span class="k">privacy</span><span class="v">Your note is stored on our hardware. No tracking, no cookies, no cloud AI in this sandbox.</span></li>
           <li><span class="k">coverage</span><span class="v">Springbank Hill, Alberta · on-site across Alberta and BC · remote across AB + BC.</span></li>
         </ul>
-        <p class="panel-note" style="margin-top:16px">Prefer plain email? <a href="mailto:community@jumex.org">community@jumex.org</a></p>
+        <p class="panel-note" style="margin-top:16px">Prefer plain email? <a href="mailto:bee@jumex.org">bee@jumex.org</a></p>
       </aside>
     </div>
   </section>
@@ -493,10 +493,10 @@
         return;
       }
       const map = { email_invalid: "That email address does not look right.", consent_required: "Tick the consent box so we may reply.", name_required: "A name is required." };
-      lstatus.textContent = map[d.error] || "The note did not send. Try again, or email community@jumex.org.";
+      lstatus.textContent = map[d.error] || "The note did not send. Try again, or email bee@jumex.org.";
       lstatus.classList.add("err");
     } catch (e) {
-      lstatus.textContent = "The note did not send. Try again, or email community@jumex.org.";
+      lstatus.textContent = "The note did not send. Try again, or email bee@jumex.org.";
       lstatus.classList.add("err");
     } finally {
       if (document.body.contains(submit)) { submit.disabled = false; submit.textContent = "Send to a person →"; }
