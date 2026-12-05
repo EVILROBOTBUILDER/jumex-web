@@ -7,9 +7,19 @@ invented. Uploads and account claims are Chair actions and have not been perform
 **Source material:** `fleet-control/docs/campaign-2026-12-06.md` (post bodies),
 `fleet-control/docs/social-profiles-2026-12-06.md` (profile fields),
 `fleet-control/brand/BRAND.md` and `fleet-control/brand/social/` (assets).
-**Site sections:** `backroom.html#campaign` mirrors this matrix.
+**Site sections:** `backroom.html#campaign` mirrors the matrix.
 
-## 1. Matrix
+## 1. Content pillars
+
+| # | Pillar | What it says | What it never says |
+|---|---|---|---|
+| 01 | **Private by architecture** | Inference, documents, memory and backups stay inside the customer's perimeter by default. | "100% secure", "unhackable", "zero risk". |
+| 02 | **Operated, not resold** | The fleet runs the same shape it installs: owned nodes, monitoring, nightly restic, restore proofs. | That a customer deployment has been benchmarked. |
+| 03 | **Hardware honesty** | Edge and single-GPU are proven on the fleet; multi-GPU and racks are architecture/consulting scope. | That a rack or multi-GPU system is already deployed. |
+| 04 | **Proof over claims** | Publish artifacts and command output, or mark the fact UNKNOWN. | Invented accuracy, throughput, customer logos or funding. |
+| 05 | **The back room** | Dev-log lessons from running the fleet; what broke and what it cost. | A press release dressed as a field note. |
+
+## 2. Matrix
 
 | Platform | Home / small business | Industrial / manufacturing | Finance | Format | Asset |
 |---|---|---|---|---|---|
@@ -19,7 +29,41 @@ invented. Uploads and account claims are Chair actions and have not been perform
 | **Twitch** | **Stream 1** — build a local inference box for a small business. | **Stream 2** — OT/IT and edge build, when scheduled. | **Stream 3** — nightly backups and a restore proof. | Live stream | `brand/social/twitch-banner-1200x480.png`, overlay + end card |
 | **Instagram** | **IG-1** — one box on a desk; the assistant stays home. | **IG-2** — edge box on a plant floor; what air-gapped means. | **IG-3** — the document trail, not the chat screenshot. | 1080×1080 image | `brand/social/instagram-post-1080x1080.png` |
 
-## 2. Per-channel notes
+## 3. One-week launch matrix (draft, unscheduled)
+
+| Date | Day | Platform | Post id | Asset needed |
+|---|---|---|---|---|
+| 2026-12-06 | Sun | LinkedIn | LI-1 | text; optional brand banner |
+| 2026-12-06 | Sun | X | X-1 | text |
+| 2026-12-07 | Mon | X | X-2 | text |
+| 2026-12-08 | Tue | YouTube | YT-1 | 60–90s home demo |
+| 2026-12-08 | Tue | Instagram | IG-1 | square desk/box image |
+| 2026-12-09 | Wed | X | X-3 (thread) | text |
+| 2026-12-10 | Thu | YouTube | YT-2 | 60–90s edge/industrial demo |
+| 2026-12-10 | Thu | Instagram | IG-2 | square edge-box image |
+| 2026-12-11 | Fri | LinkedIn | LI-2 | text |
+| 2026-12-11 | Fri | Twitch | Stream 1 | overlay + end card |
+| 2026-12-12 | Sat | LinkedIn | LI-3 | text |
+| 2026-12-12 | Sat | YouTube | YT-3 | 60–90s finance demo |
+| 2026-12-12 | Sat | Instagram | IG-3 | square document/audit image |
+
+## 4. Bios and CTAs
+
+Handles and contact addresses are **UNVERIFIED until the Chair claims/confirms
+them**. Do not publish an unverified handle or email.
+
+| Platform | Bio / tagline | Primary CTA |
+|---|---|---|
+| **LinkedIn** | Private AI infrastructure on customer-owned hardware. Local models, local data, operated by the people who built it. | Book a 30-minute conversation. |
+| **X** | Private AI infrastructure. Two owned GPU nodes, zero cloud. Local models, local data. Calgary area. | Read the hardware map: jumex.org/hardware.html |
+| **YouTube** | Private AI infrastructure on owned hardware. Local models, local data, operated in Alberta and British Columbia. | Watch the demo, then scope a project. |
+| **Twitch** | Private AI builds, live. Two owned GPU nodes, zero cloud. Local models on hardware we control. Calgary area. | Ask in chat; scope a project after the stream. |
+| **Instagram** | Private AI infrastructure. 2 owned GPU nodes · 0 cloud. Local models, local data. Springbank Hill, AB. | Link in bio: jumex.org |
+
+Shared CTA variants: "Book a 30-minute conversation", "Try the live sandbox",
+"See the hardware continuum". No fake scarcity, no guaranteed outcomes.
+
+## 5. Per-channel notes
 
 ### LinkedIn
 - Audience: owner-operators, operations managers, finance principals in AB + BC.
@@ -50,7 +94,7 @@ invented. Uploads and account claims are Chair actions and have not been perform
 - No stock photography, no fake dashboards, no "AI magic" imagery. Hardware,
   documents, and terminal output only.
 
-## 3. Claims boundary
+## 6. Claims boundary
 
 - **Proven:** the fleet runs two owned nodes — an RTX 4090 24 GB inference node
   and an RTX 2080 Ti 11 GB services node — with local models, nightly restic
@@ -62,7 +106,7 @@ invented. Uploads and account claims are Chair actions and have not been perform
 - **Regulated work:** finance content says the customer's compliance review and a
   written agreement come first; no accuracy percentage is promised.
 
-## 4. Assets and open items
+## 7. Assets and open items
 
 | Item | Path | Status |
 |---|---|---|
@@ -70,9 +114,9 @@ invented. Uploads and account claims are Chair actions and have not been perform
 | Video corner bug / watermark | `fleet-control/brand/watermark/` | Built; not applied to a cut |
 | Handles and account ownership | — | UNKNOWN until the Chair claims them |
 | Contact email for profiles | `hello@jumex.org` | UNVERIFIED; Chair must confirm |
-| Launch dates | `campaign-2026-12-06.md` §3 | Draft calendar; not scheduled |
+| Launch dates | this file §3 | Draft calendar; not scheduled |
 
-## 5. Verification
+## 8. Verification
 
 - `python3 check.py` in `web-product/jumex-web-preview` must PASS before any page
   carrying this matrix ships.
