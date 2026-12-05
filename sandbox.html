@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jumex — Live sandbox: ask the machine, then ask us</title><meta name="description" content="A small private model runs this page on Jumex hardware. Interview it about local AI, or tell us what you need — no account, no cookies, no cloud.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink-950:#0a0a0f;--ink-900:#12121a;--ink-850:#16161f;--line:#222;--line-strong:#2a2a33;--text:#e0e0e0;--muted:#999;--dim:#9a9a9a;--cyan:#00d9ff;--green:#00ff88;--signal:linear-gradient(110deg,var(--cyan),var(--green));--unit:4px;--gutter:clamp(20px,4vw,32px);--max:1160px;--radius:4px;--radius-ctl:2px;--mono:'JetBrains Mono',monospace}
+    *{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--ink-950);color-scheme:dark}body{margin:0;background:var(--ink-950);color:var(--text);font:400 16px/1.65 Inter,system-ui,sans-serif}
+    a{color:var(--cyan);text-decoration:none;text-underline-offset:4px}a:hover{color:var(--green)}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:8px;top:-60px;background:var(--cyan);color:var(--ink-950);padding:8px 12px;z-index:4}.skip-link:focus{top:8px}
+    header{max-width:var(--max);margin:auto;padding:calc(var(--unit)*6) var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--text);font:600 16px/1 'Space Grotesk',sans-serif;letter-spacing:.06em}
+    .brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-strong);color:var(--green);font:600 18px/1 var(--mono);border-radius:var(--radius)}
+    .nav{display:flex;gap:20px}.nav a{font:500 13px/1 Inter,sans-serif;letter-spacing:.04em;color:var(--muted)}.nav a:hover,.nav a[aria-current]{color:var(--text)}
+    main{max-width:var(--max);margin:auto;padding:calc(var(--unit)*14) var(--gutter) calc(var(--unit)*20)}
+    .eyebrow{margin:0 0 12px;color:var(--cyan);font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:0 0 18px;font:600 clamp(38px,5.6vw,62px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--text)}
+    .signal-text{background:var(--signal);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:680px;margin:0 0 28px;color:var(--muted);font-size:17px}
+    .meta-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 40px;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+    .status{display:inline-flex;align-items:center;gap:8px;color:var(--green)}
+    .status::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+    .status.is-down{color:var(--dim)}.status.is-down::before{background:var(--dim);box-shadow:none}
+    .tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line-strong);margin-bottom:0}
+    .tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 4px 12px;margin-right:28px;color:var(--dim);font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .tab:hover{color:var(--text)}.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--green)}.tab .n{color:var(--dim);margin-right:8px}.tab[aria-selected="true"] .n{color:var(--cyan)}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:24px}
+    .panel{background:var(--ink-900);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px)}
+    .panel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+    .panel-tag{margin:0;color:var(--green);font:500 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .panel-note{margin:0;color:var(--dim);font:400 11px/1.5 var(--mono)}
+    .progress{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+    .progress span{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+    .bar{flex:1;height:2px;background:var(--line-strong);overflow:hidden}
+    .bar i{display:block;height:100%;width:25%;background:var(--signal);transition:width .25s ease}
+    h2{font:600 clamp(24px,3vw,32px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+    h3{font:600 20px/1.3 'Space Grotesk',sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+    .q-hint{margin:0 0 18px;color:var(--muted);font-size:14px}
+    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+    .option{position:relative;display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-ctl);background:var(--ink-950);cursor:pointer;font:500 14px/1.3 Inter,sans-serif;color:var(--text)}
+    .option:hover{border-color:var(--dim)}
+    .option input{position:absolute;opacity:0;width:1px;height:1px}
+    .option .box{width:14px;height:14px;border:1px solid var(--line-strong);border-radius:2px;display:grid;place-items:center;flex:none}
+    .option input:checked + .box{border-color:var(--green);background:var(--green)}
+    .option input:checked + .box::after{content:'';width:6px;height:6px;background:var(--ink-950)}
+    .option:has(input:checked){border-color:var(--green)}
+    .option:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:3px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--signal);color:var(--ink-950);font:600 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:13px 20px;border:1px solid transparent;border-radius:var(--radius-ctl);cursor:pointer;text-decoration:none}
+    .btn:hover{background:var(--green);color:var(--ink-950)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn--ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
+    .btn--ghost:hover{background:var(--ink-850);color:var(--text);border-color:var(--dim)}
+    .status-msg{margin:14px 0 0;min-height:18px;font:400 12px/1.6 var(--mono);color:var(--green)}
+    .status-msg.err{color:#ff8a8a}
+    .summary{margin:0 0 20px;padding:16px;border-left:2px solid var(--green);background:var(--ink-950);color:var(--muted);font:400 13px/1.7 var(--mono)}
+    .summary b{color:var(--text);font-weight:500}
+    .chat-log{display:flex;flex-direction:column;gap:14px;min-height:200px;max-height:420px;overflow-y:auto;padding:4px 4px 8px;scrollbar-color:var(--line-strong) var(--ink-900)}
+    .msg{max-width:92%;padding:12px 14px;border-radius:var(--radius);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+    .msg--bot{align-self:flex-start;background:var(--ink-850);border:1px solid var(--line);color:var(--text)}
+    .msg--you{align-self:flex-end;background:var(--ink-950);border:1px solid var(--line-strong);color:var(--text)}
+    .msg .who{display:block;margin-bottom:6px;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+    .msg--you .who{color:var(--cyan)}
+    .msg--thinking{color:var(--dim);font-family:var(--mono);font-size:12px}
+    .chat-form{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+    .chat-form input{flex:1;min-width:0;padding:13px 14px;background:var(--ink-950);border:1px solid var(--line-strong);border-radius:var(--radius-ctl);color:var(--text);font:400 14px/1.5 Inter,sans-serif}
+    .chat-form input:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+    .nudge{margin-top:16px;padding:14px;border:1px dashed var(--line-strong);border-radius:var(--radius);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+    .nudge p{margin:0}
+    .section{margin-top:calc(var(--unit)*16)}
+    .section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:24px}
+    .section-head .lead{margin:0;font-size:15px}
+    .lead-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:start}
+    .field{margin-bottom:16px}.field label{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .field .opt{color:var(--dim);text-transform:none;letter-spacing:0}
+    .field input,.field textarea,.field select{width:100%;padding:12px;background:var(--ink-950);border:1px solid var(--line-strong);border-radius:var(--radius-ctl);color:var(--text);font:400 14px/1.5 Inter,sans-serif}
+    .field textarea{min-height:96px;resize:vertical}
+    .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 20px) calc(50% + 1px),calc(100% - 15px) calc(50% + 1px);background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 20px;color:var(--muted);font-size:13px;line-height:1.5}
+    .check input{margin-top:3px;width:16px;height:16px;accent-color:var(--green)}
+    .aside-list{margin:0;padding:0;list-style:none}
+    .aside-list li{padding:11px 0;border-bottom:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--muted)}
+    .aside-list li:last-child{border-bottom:none}
+    .aside-list .k{color:var(--dim);display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+    .aside-list .v{color:var(--text)}
+    .confirm{border-left:2px solid var(--green);padding:14px 16px;background:var(--ink-950);color:var(--muted);font:400 13px/1.7 var(--mono)}
+    .confirm b{color:var(--green);font-weight:500}
+    footer{max-width:var(--max);margin:auto;padding:24px var(--gutter) 48px;border-top:1px solid var(--line);color:var(--dim);font:400 12px/1.7 var(--mono);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    footer a{color:var(--muted)}footer a:hover{color:var(--text)}
+    @media(max-width:820px){.lead-grid{grid-template-columns:1fr}.nav{gap:12px}.nav a{font-size:12px}}
+    @media(max-width:560px){header{flex-wrap:wrap;row-gap:10px;padding-top:18px;padding-bottom:12px}.nav{width:100%;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}.nav a{font-size:11px}.options{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}.tab{margin-right:18px;font-size:11px}main{padding-top:36px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">J</span><span>JUMEX&nbsp;AI</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="sandbox.html" aria-current="page">Sandbox</a><a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="eyebrow">$ jumex — live sandbox</p>
+  <h1 id="sandbox-title">Ask the machine.<br><span class="signal-text">Then ask us.</span></h1>
+  <p class="lead">A small private model runs on our own hardware and answers from a fixed sheet of facts: local AI services, indicative ranges, privacy, and coverage in Alberta and British Columbia. It is a demonstration, not a quote — a person reads every note and replies within two business days.</p>
+  <div class="meta-strip">
+    <span class="status" data-health>sandbox online</span>
+    <span>Model / Qwen4-small</span><span>Local / no cloud</span><span>Chat / 5 per minute</span><span>No account · no cookies</span>
+  </div>
+
+  <section aria-labelledby="modes-title">
+    <h2 class="sr-only" id="modes-title">Sandbox modes</h2>
+    <div class="tabs" role="tablist" aria-label="Sandbox mode">
+      <button class="tab" role="tab" id="tab-interview" aria-controls="panel-interview" aria-selected="true" tabindex="0"><span class="n">01</span>Tell us what you need</button>
+      <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1"><span class="n">02</span>Ask the sandbox</button>
+    </div>
+    <div class="workspace">
+      <div class="panel" id="panel-interview" role="tabpanel" aria-labelledby="tab-interview" tabindex="0">
+        <div class="panel-head"><p class="panel-tag">Sandbox / Interview</p><p class="panel-note">Deterministic · model not required</p></div>
+        <div data-interview>
+          <div class="progress"><span data-step-label>Step 01 / 04</span><div class="bar" role="presentation"><i data-progress></i></div></div>
+          <div data-question></div>
+          <div class="actions"><button class="btn btn--ghost" type="button" data-back disabled>← Back</button><button class="btn" type="button" data-next>Next →</button></div>
+          <p class="status-msg" data-istatus aria-live="polite"></p>
+        </div>
+        <div data-interview-done hidden>
+          <h3>Noted. Here is what a person would read.</h3>
+          <p class="summary" data-summary></p>
+          <p class="q-hint">Add a name and an email and it goes to a person, not a queue.</p>
+          <a class="btn" href="#lead" data-prefill>Take it to the handover →</a>
+          <button class="btn btn--ghost" type="button" data-restart style="margin-left:8px">Start again</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" hidden>
+        <div class="panel-head"><p class="panel-tag">Sandbox / Chat</p><p class="panel-note">Small model · short answers · may pause</p></div>
+        <div class="chat-log" role="log" aria-live="polite" aria-relevant="additions" data-log>
+          <div class="msg msg--bot"><span class="who">Sandbox</span>Ask about local AI setups, indicative ranges, privacy, or coverage in Alberta and British Columbia. I keep answers short and I will say when something needs a person. What are you trying to keep in-house?</div>
+        </div>
+        <form class="chat-form" data-chat-form>
+          <label class="sr-only" for="chat-input">Your question</label>
+          <input id="chat-input" data-input type="text" maxlength="400" autocomplete="off" placeholder="What would a small-business setup cover?" required>
+          <button class="btn" type="submit" data-send>Send →</button>
+        </form>
+        <p class="panel-note" style="margin-top:10px">5 messages per minute · 40 per day · answers under 120 words. Nothing you type is used for training.</p>
+        <div class="nudge" data-nudge hidden>
+          <p>The model has done its bit. A person can tell you what it costs, what it takes, and whether it is worth doing.</p>
+          <a class="btn" href="#lead" data-prefill-chat>Leave a note →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lead" aria-labelledby="lead-title">
+    <div class="section-head">
+      <div><p class="eyebrow">03 / Handover</p><h2 id="lead-title">Tell a person what you need.</h2></div>
+      <p class="lead">A small model is a demo. A person is the product: a short conversation, an honest answer about whether local AI fits, and a written scope before any work starts.</p>
+    </div>
+    <div class="lead-grid">
+      <form class="panel" data-lead-form novalidate>
+        <div class="field-row">
+          <div class="field"><label for="lead-name">Name</label><input id="lead-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="lead-email">Email</label><input id="lead-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="lead-role">Role <span class="opt">(optional)</span></label><input id="lead-role" name="role" autocomplete="organization-title"></div>
+          <div class="field"><label for="lead-company">Company or group <span class="opt">(optional)</span></label><input id="lead-company" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="lead-segment">Where is it for?</label><select id="lead-segment" name="segment"><option value="">Select one</option><option value="home">Home</option><option value="small business">Small business</option><option value="community">Community organisation</option><option value="not sure">Not sure yet</option></select></div>
+          <div class="field"><label for="lead-timeline">Timeline</label><select id="lead-timeline" name="timeline"><option value="">Select one</option><option value="now">Now</option><option value="1-3 months">1–3 months</option><option value="exploring">Exploring</option></select></div>
+        </div>
+        <div class="field"><label for="lead-problem">What should it do, and what must stay private?</label><textarea id="lead-problem" name="problem" placeholder="The job, the people, the documents, the constraints."></textarea></div>
+        <label class="check"><input type="checkbox" id="lead-consent" name="consent" required><span>I agree that Jumex AI may contact me about this note. No newsletter, no list, no sharing.</span></label>
+        <button class="btn" type="submit" data-lead-submit>Send to a person →</button>
+        <p class="status-msg" data-lstatus aria-live="polite"></p>
+      </form>
+      <aside class="panel" aria-labelledby="next-title">
+        <h3 id="next-title">What happens next</h3>
+        <ul class="aside-list">
+          <li><span class="k">01 · read</span><span class="v">A person reads the note. No autoresponder chain.</span></li>
+          <li><span class="k">02 · reply</span><span class="v">Within two business days, with a straight answer.</span></li>
+          <li><span class="k">03 · scope</span><span class="v">If it fits: a walkthrough and written scope before work.</span></li>
+          <li><span class="k">privacy</span><span class="v">Your note is stored on our hardware. No tracking, no cookies, no cloud AI in this form.</span></li>
+          <li><span class="k">coverage</span><span class="v">Springbank Hill, Alberta · on-site in Calgary · remote across AB + BC.</span></li>
+        </ul>
+        <p class="panel-note" style="margin-top:16px">Prefer plain email? <a href="mailto:community@jumex.org">community@jumex.org</a></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Jumex AI · Springbank Hill, Alberta · serving AB + BC</span>
+  <span><a href="services.html">Services</a> · <a href="contact.html">Contact</a> · no tracking · no cookies · no cloud</span>
+</footer>
+<script type="module">
+(function () {
+  "use strict";
+  const API = "/webai-api";
+
+  // ---- health -----------------------------------------------------------
+  const healthEl = document.querySelector("[data-health]");
+  (async function () {
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 3000);
+      const r = await fetch(API + "/health", { signal: ctl.signal, cache: "no-store" });
+      clearTimeout(t);
+      const d = await r.json();
+      if (!d.ok) throw new Error("down");
+      healthEl.textContent = d.mode === "live" ? "sandbox online" : "interview open · chat paused";
+      healthEl.classList.toggle("is-down", d.mode !== "live");
+    } catch (e) {
+      healthEl.textContent = "interview open · chat paused";
+      healthEl.classList.add("is-down");
+    }
+  })();
+
+  // ---- tabs -------------------------------------------------------------
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = { "tab-interview": document.getElementById("panel-interview"), "tab-chat": document.getElementById("panel-chat") };
+  function selectTab(id, focus) {
+    tabs.forEach((t) => {
+      const on = t.id === id;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[t.id].hidden = !on;
+      if (on && focus) t.focus();
+    });
+  }
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => selectTab(t.id));
+    t.addEventListener("keydown", (ev) => {
+      const i = tabs.indexOf(t);
+      let n = null;
+      if (ev.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (ev.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (ev.key === "Home") n = tabs[0];
+      if (ev.key === "End") n = tabs[tabs.length - 1];
+      if (n) { ev.preventDefault(); selectTab(n.id, true); }
+    });
+  });
+
+  // ---- interview --------------------------------------------------------
+  const QUESTIONS = [
+    { id: "segment", label: "What kind of place is this for?", hint: "A home, a shop, or a board — the shape of the job changes with it.", options: ["home", "small business", "community organisation", "something else"] },
+    { id: "problem", label: "What should the system actually do?", hint: "The useful job, not the technology. Search, drafting, answering questions, keeping documents close.", options: ["documents and search", "drafting and replies", "internal knowledge", "something else"] },
+    { id: "timeline", label: "When would you want it working?", hint: "There is no penalty for exploring; it changes how we sequence the work.", options: ["now", "1-3 months", "exploring"] },
+    { id: "constraint", label: "What must never leave the building?", hint: "The line that decides whether a cloud tool is even allowed.", options: ["client files", "member data", "everything", "not sure yet"] }
+  ];
+  const SEGMENT_MAP = { home: "home", "small business": "small business", "community organisation": "community", "something else": "not sure" };
+  const answers = {};
+  let step = 0;
+  const qBox = document.querySelector("[data-question]");
+  const stepLabel = document.querySelector("[data-step-label]");
+  const progress = document.querySelector("[data-progress]");
+  const nextBtn = document.querySelector("[data-next]");
+  const backBtn = document.querySelector("[data-back]");
+  const istatus = document.querySelector("[data-istatus]");
+  const interviewView = document.querySelector("[data-interview]");
+  const doneView = document.querySelector("[data-interview-done]");
+  const summaryEl = document.querySelector("[data-summary]");
+
+  function renderStep() {
+    const q = QUESTIONS[step];
+    stepLabel.textContent = "Step 0" + (step + 1) + " / 0" + QUESTIONS.length;
+    progress.style.width = (((step + 1) / QUESTIONS.length) * 100) + "%";
+    const fs = document.createElement("fieldset");
+    fs.style.cssText = "border:0;padding:0;margin:0";
+    const lg = document.createElement("legend");
+    lg.style.cssText = "padding:0;margin:0 0 4px";
+    const h = document.createElement("h3");
+    h.tabIndex = -1;
+    h.textContent = q.label;
+    lg.appendChild(h);
+    fs.appendChild(lg);
+    const hint = document.createElement("p");
+    hint.className = "q-hint";
+    hint.textContent = q.hint;
+    fs.appendChild(hint);
+    const wrap = document.createElement("div");
+    wrap.className = "options";
+    q.options.forEach((opt) => {
+      const lab = document.createElement("label");
+      lab.className = "option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "q-" + q.id;
+      input.value = opt;
+      input.checked = answers[q.id] === opt;
+      const box = document.createElement("span");
+      box.className = "box";
+      box.setAttribute("aria-hidden", "true");
+      const txt = document.createElement("span");
+      txt.textContent = opt;
+      lab.appendChild(input); lab.appendChild(box); lab.appendChild(txt);
+      wrap.appendChild(lab);
+    });
+    fs.appendChild(wrap);
+    qBox.replaceChildren(fs);
+    if (step > 0) h.focus();
+    backBtn.disabled = step === 0;
+    nextBtn.textContent = step === QUESTIONS.length - 1 ? "Finish →" : "Next →";
+    istatus.textContent = "";
+    istatus.classList.remove("err");
+  }
+
+  function saveInterview() {
+    return fetch(API + "/interview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ answers: answers })
+    }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
+
+  nextBtn.addEventListener("click", async function () {
+    const q = QUESTIONS[step];
+    const picked = qBox.querySelector('input[name="q-' + q.id + '"]:checked');
+    if (!picked) { istatus.textContent = "Pick one to continue."; istatus.classList.add("err"); return; }
+    answers[q.id] = picked.value;
+    nextBtn.disabled = true;
+    await saveInterview();
+    nextBtn.disabled = false;
+    if (step < QUESTIONS.length - 1) { step += 1; renderStep(); }
+    else { finish(); }
+  });
+
+  backBtn.addEventListener("click", function () {
+    if (step > 0) { step -= 1; renderStep(); }
+  });
+
+  function finish() {
+    interviewView.hidden = true;
+    doneView.hidden = false;
+    const parts = [
+      ["Segment", answers.segment],
+      ["Need", answers.problem],
+      ["Timeline", answers.timeline],
+      ["Must stay private", answers.constraint]
+    ].filter((p) => p[1]);
+    summaryEl.replaceChildren();
+    parts.forEach((p) => {
+      const b = document.createElement("b");
+      b.textContent = p[0] + ": ";
+      summaryEl.appendChild(b);
+      summaryEl.appendChild(document.createTextNode(p[1] + ". "));
+    });
+    prefillFromInterview();
+  }
+
+  function prefillFromInterview() {
+    const seg = document.getElementById("lead-segment");
+    if (seg && SEGMENT_MAP[answers.segment]) seg.value = SEGMENT_MAP[answers.segment];
+    const tl = document.getElementById("lead-timeline");
+    if (tl && ["now", "1-3 months", "exploring"].includes(answers.timeline)) tl.value = answers.timeline;
+    const prob = document.getElementById("lead-problem");
+    if (prob && !prob.value) {
+      prob.value = "Interview: " + Object.keys(answers).map((k) => k + " = " + answers[k]).join("; ") + ".";
+    }
+  }
+
+  document.querySelector("[data-prefill]").addEventListener("click", prefillFromInterview);
+  document.querySelector("[data-restart]").addEventListener("click", function () {
+    Object.keys(answers).forEach((k) => delete answers[k]);
+    step = 0;
+    doneView.hidden = true;
+    interviewView.hidden = false;
+    renderStep();
+  });
+  renderStep();
+
+  // ---- chat -------------------------------------------------------------
+  const log = document.querySelector("[data-log]");
+  const form = document.querySelector("[data-chat-form]");
+  const input = document.querySelector("[data-input]");
+  const send = document.querySelector("[data-send]");
+  const nudge = document.querySelector("[data-nudge]");
+  let turns = 0;
+  let lastUser = "";
+
+  function addMsg(kind, text) {
+    const div = document.createElement("div");
+    div.className = "msg msg--" + kind;
+    const who = document.createElement("span");
+    who.className = "who";
+    who.textContent = kind === "you" ? "You" : "Sandbox";
+    div.appendChild(who);
+    div.appendChild(document.createTextNode(text));
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  function showNudge() {
+    nudge.hidden = false;
+    const p = document.querySelector("#lead-problem");
+    if (p && !p.value && lastUser) p.value = lastUser;
+  }
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    const text = input.value.trim();
+    if (text.length < 2) return;
+    lastUser = text;
+    addMsg("you", text);
+    input.value = "";
+    input.disabled = true;
+    send.disabled = true;
+    const thinking = addMsg("thinking", "thinking…");
+    thinking.classList.add("msg--thinking");
+
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 25000);
+      const r = await fetch(API + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+        signal: ctl.signal
+      });
+      clearTimeout(timer);
+      let d = {};
+      try { d = await r.json(); } catch (e) { d = {}; }
+      thinking.remove();
+      if (r.status === 429) {
+        addMsg("bot", d.message || "The sandbox is rate limited. Leave a note and a person will reply.");
+        showNudge();
+      } else if (r.ok && d.reply) {
+        addMsg("bot", d.reply);
+        turns += 1;
+        if (turns >= 2) showNudge();
+      } else {
+        addMsg("bot", (d && d.message) || "The local model is busy right now. Tell us what you need and a person will answer.");
+        showNudge();
+      }
+    } catch (e) {
+      thinking.remove();
+      addMsg("bot", "The sandbox did not answer in time. The interview and the note below still work.");
+      showNudge();
+    } finally {
+      input.disabled = false;
+      send.disabled = false;
+      input.focus();
+    }
+  });
+
+  document.querySelector("[data-prefill-chat]").addEventListener("click", function () {
+    const p = document.getElementById("lead-problem");
+    if (p && lastUser && !p.value) p.value = lastUser;
+  });
+
+  // ---- lead -------------------------------------------------------------
+  const leadForm = document.querySelector("[data-lead-form]");
+  const lstatus = document.querySelector("[data-lstatus]");
+
+  leadForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    lstatus.classList.remove("err");
+    const data = {
+      name: leadForm.elements.name.value.trim(),
+      email: leadForm.elements.email.value.trim(),
+      role: leadForm.elements.role.value.trim(),
+      company: leadForm.elements.company.value.trim(),
+      segment: leadForm.elements.segment.value,
+      problem: leadForm.elements.problem.value.trim(),
+      timeline: leadForm.elements.timeline.value,
+      consent: leadForm.elements.consent.checked
+    };
+    if (!data.name || !data.email) { lstatus.textContent = "Name and email are required."; lstatus.classList.add("err"); return; }
+    if (!data.consent) { lstatus.textContent = "Tick the consent box so we may reply."; lstatus.classList.add("err"); return; }
+    const submit = leadForm.querySelector("[data-lead-submit]");
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    try {
+      const r = await fetch(API + "/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      let d = {};
+      try { d = await r.json(); } catch (e) { d = {}; }
+      if (r.ok && d.ok) {
+        const box = document.createElement("div");
+        box.className = "confirm";
+        const b = document.createElement("b");
+        b.textContent = "LEAD / " + String(d.id).padStart(4, "0") + " received. ";
+        box.appendChild(b);
+        box.appendChild(document.createTextNode("A person reads it and replies within two business days. No newsletter, no list."));
+        leadForm.replaceChildren(box);
+        return;
+      }
+      const map = { email_invalid: "That email address does not look right.", consent_required: "Tick the consent box so we may reply.", name_required: "A name is required." };
+      lstatus.textContent = map[d.error] || "The note did not send. Try again, or email community@jumex.org.";
+      lstatus.classList.add("err");
+    } catch (e) {
+      lstatus.textContent = "The note did not send. Try again, or email community@jumex.org.";
+      lstatus.classList.add("err");
+    } finally {
+      if (document.body.contains(submit)) { submit.disabled = false; submit.textContent = "Send to a person →"; }
+    }
+  });
+})();
+</script>
+</body>
+</html>

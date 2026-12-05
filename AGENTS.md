@@ -11,9 +11,9 @@ test:live = `python3 check.py --live` — additionally probes that both API rout
        Sends no data on purpose: a POST-only route answers GET with 405, which proves
        the route is there without writing a test ticket into the real contact pipeline
 validation = `python3 check.py` exits 0
-files = index.html · services.html · js/fleet-scene.js · vendor/ (three.js) · apt.html ·
-        contact.html · docs/SERVICE-PLAN.md · papers/absinthe-probe/ (research bundle) ·
-        DESIGN.md · PRODUCT.md
+files = index.html · services.html · sandbox.html · js/fleet-scene.js · vendor/ (three.js) ·
+        apt.html · contact.html · backend/ (webai service) · docs/SERVICE-PLAN.md ·
+        papers/absinthe-probe/ (research bundle) · DESIGN.md · PRODUCT.md
 
 notes:
 - Keep DESIGN.md true. It is the contract for tokens, type, motion and a11y.
@@ -24,6 +24,12 @@ notes:
   The apt.html chat widget POSTs to https://contact.jumex.org/api/chat
   with body {message}. Both schemas are live contracts; changing either
   side alone breaks delivery.
+- Sandbox: sandbox.html POSTs to https://www.jumex.org/webai-api/*
+  (/interview, /chat, /lead, /health), a Caddy handle_path route to the
+  webai.service on dam :9096 (source backend/webai.py, docs backend/README.md).
+  Chat is a single guarded call to the small Qwen4 lane; when it is busy the API
+  returns {"reply":null,"fallback":true} and the page offers the lead form.
+  Interview and lead capture never depend on the model. Rate limit 5/min/IP.
 - No images and no external assets beyond Google Fonts, by design. The 3D scene is
   procedural (js/fleet-scene.js + vendored three.js in vendor/): no runtime fetch
   leaves the page except the Google Fonts stylesheet.
