@@ -1,7 +1,20 @@
 # Jumex AI Public Front Door
 
 ## 0. Direction
-Dark, technical, sovereign — and now alive. The page is a living machine room you can look into: a WebGL scene (grid floor in fog, two labeled node monoliths, five orbiting agent beacons, packets on the backbone) carries the first viewport, while the terminal voice — `$` prompts, status lines, log-numbered sections, system metadata — structures everything a visitor reads. The memorable moment is the room breathing behind the words, and a beacon that wakes when you point at it. The 3D layer is the demo; the work and field notes below are the proof. Since the 2026-12-04 repositioning the same shape is also sold as a service — home, small business, community organisation — with services.html carrying the offer, ownership, privacy, and engagement models.
+Dark, technical, sovereign — and now alive. The page is a living machine room you can look into: a WebGL scene (grid floor in fog, two labeled node monoliths, five orbiting agent beacons, packets on the backbone) carries the first viewport, while the terminal voice — `$` prompts, status lines, log-numbered sections, system metadata — structures everything a visitor reads. The memorable moment is the room breathing behind the words, and a beacon that wakes when you point at it. The 3D layer is the demo; the work and field notes below are the proof.
+
+The 2026-12-05 redesign applies the **Jumex AI Fleet** brand kit (`fleet-control/brand/`): the inline `>J` mark replaces the text tile, the identity is `Jumex AI Fleet` (never `Jumex AI` alone in a new lockup), and the front door carries a four-tier **hardware continuum** — edge, desktop/workstation, multi-GPU, enterprise racks — with proven capability separated from architecture and consulting scope. The business front is home/small business, industrial/manufacturing, and finance across AB + BC. `backroom.html` carries the dev log, private projects, and the campaign desk.
+
+## Page map
+| Page | Role |
+|---|---|
+| `index.html` | Front door: hero, three verticals, hardware continuum, fleet, work, field notes, contact |
+| `services.html` | Offer, audience, process, ownership, engagement ladder, proven-vs-scope panel |
+| `hardware.html` | Four-tier continuum, reference hardware, comparison table, explicit limits |
+| `backroom.html` | Dev log, private projects, campaign content matrix (drafts only) |
+| `sandbox.html` | Live guarded chat + interview + lead capture |
+| `contact.html` | Live contact contract |
+| `apt.html` | BEE INC sub-brand exception (§6) |
 
 ## 1. Tokens
 | Role | Token | Value | Usage |
@@ -25,7 +38,7 @@ Dark, technical, sovereign — and now alive. The page is a living machine room 
 - 4px base grid; max content width 1160px; responsive gutters 20–32px.
 - Content floats above the fixed scene on tonal scrims (section gradients from rgba(10,10,15,.6) to .9; hero: a 100° copy-side scrim). Text over the scene keeps AA contrast; the scene is never the only carrier of information.
 - Mono eyebrows, square terminal mark, thin signal rules, status dots, corner tags on panels (`PROJECT / 001 · …`) and explicit system metadata establish the fleet-ops language. Section log numbers (01 / …) are the machine-room's ordering.
-- Primitives: header/brand mark (terminal `>J` glyph, sticky scrim bar); status line (mono eyebrow, green live dot); hero CTA row (solid + ghost buttons, `↗` external / `↓` anchor); stat strip (4 cells, tabular numerals); service strip (3 linked cards: mono service tag, display heading, one-line copy, green mono price line); agent roster (5 rows, hover signal line); project panel (corner tag + eyebrow + heading + copy + external CTA); offer panel (same corner-tag anatomy on services.html, with a checklist and a mono price block); step list (numbered onboarding rows); engagement table (responsive wrapper, mono numerals); field-note entry (green mono rule name + date + body at 68ch, hairline separated); contact band/footer. Panels use tonal elevation and 1px borders. Radius: 2px controls, 4px panels.
+- Primitives: header/brand lockup (inline brand-kit `>J` SVG tile, `Jumex` signal gradient + `AI Fleet` in text white, sticky scrim bar); status line (mono eyebrow, green live dot); hero CTA row (solid + ghost buttons, `↗` external / `↓` anchor); stat strip (4 cells, tabular numerals); service strip (3 linked cards: mono service tag, display heading, one-line copy, green mono price line); **hardware tier card** (mono `TIER / NN` plus a status chip, display heading, one-line copy, mono meta; links to the matching `hardware.html` anchor); **status chip** (green `PROVEN`, cyan `SCOPE`, dim `CONSULTING` — the text label always carries the meaning, never colour alone; a scope tier is never styled as proven); agent roster (5 rows, hover signal line); project panel (corner tag + eyebrow + heading + copy + external CTA); offer panel (same corner-tag anatomy on services.html, with a checklist and a mono price block); step list (numbered onboarding rows); engagement table (responsive wrapper, mono numerals); campaign matrix table (platform × vertical × format, `data-label` cells on mobile); field-note entry (green mono rule name + date + body at 68ch, hairline separated); contact band/footer. Panels use tonal elevation and 1px borders. Radius: 2px controls, 4px panels.
 
 ## 4. Scene layer (js/fleet-scene.js + vendor/three.js)
 - One fixed full-viewport canvas (`aria-hidden`), z-0; HTML content z-1; labels projected from world space into a fixed overlay that fades out with scroll.

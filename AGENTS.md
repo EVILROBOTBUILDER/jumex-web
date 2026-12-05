@@ -4,15 +4,16 @@ Static public front door for Jumex AI. Hand-authored HTML/CSS, no framework, no 
 stack = plain HTML + inline CSS · design tokens and rules documented in DESIGN.md
 build = none — the files in the repo ARE the deployable artifact
 install = none — no install step; three.js is vendored in `vendor/` (MIT, see vendor/THREE-LICENSE.md)
-test = `python3 check.py` — no deps, no network: parses all 4 pages, resolves relative
+test = `python3 check.py` — no deps, no network: parses all 7 pages, resolves relative
        links, asserts both live contracts (endpoint + exact field names) are still
        intact, and rejects any external asset outside the sanctioned allow-list
 test:live = `python3 check.py --live` — additionally probes that both API routes exist.
        Sends no data on purpose: a POST-only route answers GET with 405, which proves
        the route is there without writing a test ticket into the real contact pipeline
 validation = `python3 check.py` exits 0
-files = index.html · services.html · sandbox.html · js/fleet-scene.js · vendor/ (three.js) ·
-        apt.html · contact.html · backend/ (webai service) · docs/SERVICE-PLAN.md ·
+files = index.html · services.html · hardware.html · sandbox.html · js/fleet-scene.js ·
+        vendor/ (three.js) · apt.html · contact.html · backroom.html ·
+        backend/ (webai service) · docs/SERVICE-PLAN.md · docs/CAMPAIGN-MATRIX.md ·
         papers/absinthe-probe/ (research bundle) · DESIGN.md · PRODUCT.md
 
 notes:
@@ -34,5 +35,5 @@ notes:
   procedural (js/fleet-scene.js + vendored three.js in vendor/): no runtime fetch
   leaves the page except the Google Fonts stylesheet.
 
-done = `python3 check.py` exits 0 (all four HTML files parse, no relative link is broken,
+done = `python3 check.py` exits 0 (all seven HTML files parse, no relative link is broken,
        both contracts intact) and DESIGN.md still matches the markup.
