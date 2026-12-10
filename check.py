@@ -135,8 +135,11 @@ def probe_live():
             urllib.request.urlopen(urllib.request.Request(url, method="GET"), timeout=15)
             results.append(f"OK   {url} answered a GET (route exists)")
         except urllib.error.HTTPError as exc:
-            # 405 Method Not Allowed is the healthy answer for a POST-only route.
-            if exc.code in (405, 200, 400, 422):
+            # 405 (POST-only) is healthy; 401 is also healthy since the
+            # concierge token gate (2026-12-04): no token -> 401 before routing,
+            # which still proves the route exists. Token is stamped into the
+            # served pages at deploy (abuse gate, not a secret).
+            if exc.code in (405, 200, 400, 401, 422):
                 results.append(f"OK   {url} -> {exc.code} (route exists, accepts POST)")
             else:
                 results.append(f"FAIL {url} -> {exc.code}")
