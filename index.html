@@ -125,7 +125,7 @@
 
     /* ---- the Jumex AI arcade (Chair 2026-12-09) ---- */
     .arcade{padding:clamp(64px,9vw,104px) 0;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(10,10,15,.85),rgba(18,18,26,.94) 30%,rgba(10,10,15,.9))}
-    .cabinets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+    .cabinets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
     .cabinet{display:block;border:1px solid var(--line-strong);border-radius:6px;background:linear-gradient(180deg,#17171f,#0d0d13);padding:14px;color:var(--text);text-decoration:none;transition:border-color 180ms ease-out,transform 180ms ease-out}
     .cabinet:hover{border-color:rgba(0,217,255,.45);transform:translateY(-4px)}
     .marquee{display:block;padding:12px 8px 10px;text-align:center;border:1px solid var(--line);border-radius:4px;background:rgba(10,10,15,.85)}
