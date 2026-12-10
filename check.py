@@ -40,13 +40,15 @@ CONTRACTS = {
     },
 }
 
-# AGENTS.md: "No images and no external assets beyond Google Fonts, by design."
+# Chair 2026-12-09 (portal direction): local imagery allowed (img/, fleet-rendered);
+# links to our own hosts allowed; third-party fetched assets still Google Fonts only.
 EXTERNAL_ALLOW = (
     "fonts.googleapis.com",
     "fonts.gstatic.com",
     "www.jumex.org",
     "apt.jumex.org",
     "contact.jumex.org",
+    "office.jumex.org",  # portal tile: self-hosted ONLYOFFICE on nest (2026-12-09)
     # mountainviewterraces.jumex.org: MVT deployment card removed from the page
     # "for now" (Mark, 2026-11-10). Re-add when the card returns.
     "www.w3.org",  # SVG namespace, not a fetched asset

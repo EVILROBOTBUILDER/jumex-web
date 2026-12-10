@@ -3,6 +3,8 @@
 ## 0. Direction
 Dark, technical, sovereign — and now alive. The page is a living machine room you can look into: a WebGL scene (grid floor in fog, two labeled node monoliths, eight orbiting agent beacons, packets on the backbone) carries the first viewport, while the terminal voice — `$` prompts, status lines, log-numbered sections, system metadata — structures everything a visitor reads. The memorable moment is the room breathing behind the words, and a beacon that wakes when you point at it. The 3D layer is the demo; the work and field notes below are the proof.
 
+**Portal amendment (Chair, 2026-12-09 23:52):** the front door is also the fleet's showroom — "continuous showing off": a live services ticker in the hero, a PORTAL strip linking every public surface, the Jumex AI Arcade (game cabinets), and fleet-rendered imagery as the no-WebGL hero fallback + machine-room band. Imagery is local (`img/`, produced in-house); third-party fetched assets remain Google Fonts only. The procedural scene stays primary.
+
 ## 1. Tokens
 | Role | Token | Value | Usage |
 |---|---|---|---|
@@ -33,7 +35,7 @@ Dark, technical, sovereign — and now alive. The page is a living machine room 
 - Labels: DAM/NEST tags always at ~0.8 opacity; beacon labels (`NAME + role`) appear only on hover.
 - Motion grammar (the one authored moment): ambient life only — orbit drift, packet flow, breathing status strips, grid scan. Signature interaction: the room answers the pointer — damped camera parallax and raycast hover that wakes a beacon's halo and label. Scroll dollies the camera up/back and fades the label layer; no scroll hijacking.
 - Performance: DPR capped at 2 (1.5 on coarse/small), reduced particle counts on small screens, rAF paused on hidden tab, raycast hover desktop-only.
-- Failure: WebGL absent → canvas removed; the CSS grid texture (`body:before`) remains and the page is fully usable.
+- Failure: WebGL absent → canvas removed; hero falls back to the fleet-rendered machine-room photograph (`body.no-scene .hero` background) over the CSS grid texture; the page remains fully usable.
 
 ## 5. Accessibility & motion
 WCAG 2.2 AA target. Skip link, landmarks, one `main`, named nav, semantic headings, keyboard-visible cyan focus outline, touch-safe links (nav wraps to its own row ≤560px), and no information conveyed by color or by the scene alone. `prefers-reduced-motion` renders the scene as one still frame (no loop, no parallax) and removes pulse, hover transforms and smooth scrolling. Browser surfaces (selection, scrollbar, caret) themed from the palette. No theme toggle: dark is the identity.
