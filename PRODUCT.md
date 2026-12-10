@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static hand-authored HTML/CSS + ES modules + three.js vendored into the repo — no framework, no build step; the files are the deployable artifact (user decision 2026-11-10: "No-build + vendored three.js"). Served on nest under jumex.org (www.jumex.org; /opentank/ subpath live since 2026-11-05).
+Static hand-authored HTML/CSS + ES modules + three.js vendored into the repo — no framework, no build step; the files are the deployable artifact (user decision 2026-11-10: "No-build + vendored three.js"). Served on nest under jumex.org (www.jumex.org; /otl/ subpath live since 2026-11-05).
 
 ## Users
 
@@ -20,11 +20,11 @@ Public front door for Jumex AI — a Calgary company that runs sovereign, commun
 
 ## Positioning
 
-Private AI built in Calgary: two dedicated servers, five resident agents, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter, not someone else's cloud. Proof over claims: published research, playable builds, and field notes from running the fleet — nothing a SaaS landing page could copy-paste.
+Private AI built in Calgary: two dedicated servers, eight resident agents, a versioned model stack — monitored nightly, backed up nightly, run inside the community's own perimeter, not someone else's cloud. Proof over claims: published research, playable builds, and field notes from running the fleet — nothing a SaaS landing page could copy-paste.
 
 ## Operating Context
 
-Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backbone; five agents (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, SISYPHUS fleet ops); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ) — no cloud services in the loop.
+Machine room of two nodes (dam = GPU factory, nest = services) on a 10 GbE backbone; eight agents (BEE customer care, SWAN culture, WASP research/security, HORNET compliance, WORKERBEE builds, SENSITIVE private records, ROBIN orchestration, HERMES field research); nightly restic backups; revision-pinned deploys with smoke proofs; durable local memory (XERJ) — no cloud services in the loop.
 
 ## Capabilities and Constraints
 
@@ -36,7 +36,7 @@ Dark, technical, sovereign terminal identity ("jumex" fleet profile): near-black
 
 ## Evidence on Hand
 
-Absinthe Probe research bundle (papers/absinthe-probe/, 2026-08-18 — a model refused a subtly-corrupted model card and read its own GGUF metadata/tensors to disclose its true architecture); Opentanks Live published at www.jumex.org/opentank/ (2026-11-05); BEE INC hive at apt.jumex.org; MVT (Mountain View Terraces) community deployment — real but deliberately off-page for now; fleet field notes in ~/projects/fleet-control/memory/DECISIONS.md (harnesses-are-code gate discipline, GPU fill doctrine, local-first memory, nightly restic as the safety net). Absences that future work must not fabricate: no testimonials, no pricing, no customer logos, no benchmarks.
+Absinthe Probe research bundle (papers/absinthe-probe/, 2026-08-18 — a model refused a subtly-corrupted model card and read its own GGUF metadata/tensors to disclose its true architecture); Opentanks Live published at www.jumex.org/otl/ (2026-11-05; 3D presentation at /otl3d/); BEE INC hive at www.jumex.org/apt.html (apt.jumex.org redirects to www); MVT (Mountain View Terraces) community deployment — real but deliberately off-page for now; fleet field notes in ~/projects/fleet-control/memory/DECISIONS.md (harnesses-are-code gate discipline, GPU fill doctrine, local-first memory, nightly restic as the safety net). Absences that future work must not fabricate: no testimonials, no pricing, no customer logos, no benchmarks.
 
 ## Product Principles
 

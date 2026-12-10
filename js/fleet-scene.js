@@ -12,10 +12,13 @@ const GREEN = new THREE.Color(0x00ff88);
 
 const AGENTS = [
   { name: 'BEE', role: 'Customer & community care', hue: 0.0 },
-  { name: 'SWAN', role: 'Culture & communications', hue: 0.18 },
-  { name: 'WASP', role: 'Deep research & security', hue: 0.36 },
-  { name: 'HORNET', role: 'Compliance & health', hue: 0.58 },
-  { name: 'SISYPHUS', role: 'Fleet operations & engineering', hue: 0.8 },
+  { name: 'SWAN', role: 'Culture & communications', hue: 0.14 },
+  { name: 'WASP', role: 'Deep research & security', hue: 0.28 },
+  { name: 'HORNET', role: 'Compliance & health', hue: 0.42 },
+  { name: 'WORKERBEE', role: 'Builds & automation', hue: 0.55 },
+  { name: 'SENSITIVE', role: 'Private records, local-only', hue: 0.68 },
+  { name: 'ROBIN', role: 'Orchestration & engineering', hue: 0.8 },
+  { name: 'HERMES', role: 'Field research, on nest', hue: 0.92 },
 ];
 
 function glowTexture() {

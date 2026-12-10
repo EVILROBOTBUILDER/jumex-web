@@ -1,7 +1,7 @@
 # Jumex AI Public Front Door
 
 ## 0. Direction
-Dark, technical, sovereign — and now alive. The page is a living machine room you can look into: a WebGL scene (grid floor in fog, two labeled node monoliths, five orbiting agent beacons, packets on the backbone) carries the first viewport, while the terminal voice — `$` prompts, status lines, log-numbered sections, system metadata — structures everything a visitor reads. The memorable moment is the room breathing behind the words, and a beacon that wakes when you point at it. The 3D layer is the demo; the work and field notes below are the proof.
+Dark, technical, sovereign — and now alive. The page is a living machine room you can look into: a WebGL scene (grid floor in fog, two labeled node monoliths, eight orbiting agent beacons, packets on the backbone) carries the first viewport, while the terminal voice — `$` prompts, status lines, log-numbered sections, system metadata — structures everything a visitor reads. The memorable moment is the room breathing behind the words, and a beacon that wakes when you point at it. The 3D layer is the demo; the work and field notes below are the proof.
 
 ## 1. Tokens
 | Role | Token | Value | Usage |
@@ -29,7 +29,7 @@ Dark, technical, sovereign — and now alive. The page is a living machine room 
 
 ## 4. Scene layer (js/fleet-scene.js + vendor/three.js)
 - One fixed full-viewport canvas (`aria-hidden`), z-0; HTML content z-1; labels projected from world space into a fixed overlay that fades out with scroll.
-- Composition: grid floor (custom shader, distance fade + slow scan pulse) receding into `FogExp2` ink; two edge-lit rack monoliths — DAM (GPU FACTORY, deeper, cyan) and NEST (SERVICES, nearer, green) — flanking the center-right; five agent beacons (additive glow sprites) on elliptical orbits with faint orbit rings; a backbone beam (cyan→green additive shader) with packet points riding it; dust field for depth.
+- Composition: grid floor (custom shader, distance fade + slow scan pulse) receding into `FogExp2` ink; two edge-lit rack monoliths — DAM (GPU FACTORY, deeper, cyan) and NEST (SERVICES, nearer, green) — flanking the center-right; eight agent beacons (additive glow sprites; roster mirrors the 8-seat HTML roster since 2026-12-09) on elliptical orbits with faint orbit rings; a backbone beam (cyan→green additive shader) with packet points riding it; dust field for depth.
 - Labels: DAM/NEST tags always at ~0.8 opacity; beacon labels (`NAME + role`) appear only on hover.
 - Motion grammar (the one authored moment): ambient life only — orbit drift, packet flow, breathing status strips, grid scan. Signature interaction: the room answers the pointer — damped camera parallax and raycast hover that wakes a beacon's halo and label. Scroll dollies the camera up/back and fades the label layer; no scroll hijacking.
 - Performance: DPR capped at 2 (1.5 on coarse/small), reduced particle counts on small screens, rAF paused on hidden tab, raycast hover desktop-only.
