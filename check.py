@@ -24,7 +24,7 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent
-PAGES = ["index.html", "apt.html", "contact.html"]
+PAGES = ["index.html", "apt.html", "contact.html", "fleet.html", "work.html"]
 
 # Live contracts, per AGENTS.md. Kept as data so the assertion is explicit.
 CONTRACTS = {
