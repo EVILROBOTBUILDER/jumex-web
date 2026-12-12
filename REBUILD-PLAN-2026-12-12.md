@@ -129,6 +129,25 @@ Current index sections map to: hero `#top` → `/`; `#portal` strip → `/`;
 - No new tokens needed for this plan; `/fleet.html` + `/work.html` reuse panel, roster,
   corner-tag, and stat-strip primitives from index.
 
+## 6.1 Approved decisions (Chair, 2026-12-12)
+
+Chair response to the eight open decisions: "all approved". In force, using this plan's
+recommended default for each:
+
+1. Agent-count home: **7 gateway agents** (main/swan/wasp/hornet/workerbee/sensitive/raccoon);
+   ROBIN and HERMES published under "Seats & services" on /fleet.html, never in the agent count.
+2. Cloud posture: the **scoped local-first wording** in §3 item 3 is approved, including the
+   /fleet.html honest breakdown (cloud lanes named, customer data local).
+3. Concierge: **Option A** — de-list as live until the 401 is fixed; index CTA retargets to contact.
+4. X + LinkedIn: **strike from the campaign matrix**; no accounts claimed, no invented links.
+5. JumexLABS identity: **fleet-surface (Jumex AI Fleet)** for all public work; personal-lab naming deferred.
+6. Page count: **split** — /fleet.html and /work.html ship as separate pages.
+7. Kit rollout: **approved** — kit avatars on GitHub, and the BRAND.md short-bio fix (§3 item 7).
+8. Backbone + OTL wording: **delete the 10 GbE claim** (unsourced); OTL wording capped at the
+   scorecard's own words.
+
+Build may proceed against this contract; check.py must stay green.
+
 ## 6. Open Chair decisions
 
 1. Agent-count home: confirm 7 (gateway) as the single published number; approve the
