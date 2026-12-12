@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">
+  <office:styles>
+    <style:default-style style:family="paragraph">
+      <style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.35cm" fo:line-height="1.4"/>
+      <style:text-properties fo:font-family="Inter, Segoe UI, system-ui, sans-serif" fo:font-size="11pt" fo:color="#1a1a1a"/>
+    </style:default-style>
+    <style:style style:name="JumexHeading1" style:family="paragraph" style:parent-style-name="Heading 1">
+      <style:text-properties fo:font-family="Space Grotesk, Inter, system-ui, sans-serif" fo:font-size="22pt" fo:font-weight="bold" fo:color="#0a0a0f"/>
+    </style:style>
+    <style:style style:name="JumexHeading2" style:family="paragraph" style:parent-style-name="Heading 2">
+      <style:text-properties fo:font-family="Space Grotesk, Inter, system-ui, sans-serif" fo:font-size="15pt" fo:font-weight="bold" fo:color="#0a0a0f"/>
+    </style:style>
+    <style:style style:name="JumexMono" style:family="paragraph">
+      <style:text-properties fo:font-family="JetBrains Mono, Courier New, monospace" fo:font-size="9pt" fo:color="#555555"/>
+    </style:style>
+    <style:style style:name="JumexBanner" style:family="paragraph">
+      <style:paragraph-properties fo:background-color="#0a0a0f" fo:padding="0.6cm" fo:margin-bottom="0.5cm"/>
+      <style:text-properties fo:font-family="JetBrains Mono, Courier New, monospace" fo:font-size="10pt" fo:color="#00d9ff"/>
+    </style:style>
+    <style:style style:name="JumexRule" style:family="paragraph">
+      <style:paragraph-properties fo:border-bottom="2pt solid #00d9ff" fo:margin-bottom="0.4cm" fo:padding-bottom="0.15cm"/>
+      <style:text-properties fo:font-family="JetBrains Mono, Courier New, monospace" fo:font-size="8pt" fo:color="#999999"/>
+    </style:style>
+    <style:style style:name="JumexFooter" style:family="paragraph">
+      <style:text-properties fo:font-family="JetBrains Mono, Courier New, monospace" fo:font-size="8pt" fo:color="#999999"/>
+    </style:style>
+  </office:styles>
+  <office:automatic-styles>
+    <style:page-layout style:name="JumexPage">
+      <style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="2.2cm" fo:margin-right="2.2cm"/>
+      <style:header-style><style:header-footer-properties fo:min-height="1.2cm" fo:margin-bottom="0.4cm"/></style:header-style>
+      <style:footer-style><style:header-footer-properties fo:min-height="0.9cm" fo:margin-top="0.4cm"/></style:footer-style>
+    </style:page-layout>
+    <style:master-page style:name="JumexMaster" style:page-layout-name="JumexPage">
+      <style:header>
+        <text:p text:style-name="JumexMono">&gt;J JUMEX AI FLEET · jumex.org</text:p>
+      </style:header>
+      <style:footer>
+        <text:p text:style-name="JumexFooter">Jumex AI Fleet · Chair: Mark · Board: BEE · SWAN · WASP · HORNET · WORKERBEE · SENSITIVE · jumex.org</text:p>
+      </style:footer>
+    </style:master-page>
+  </office:automatic-styles>
+  <office:body>
+    <office:text>
+      <text:p text:style-name="JumexBanner">&gt;J JUMEX AI FLEET — Sovereign AI infrastructure · Private · Monitored nightly · Zero cloud</text:p>
+      <text:p text:style-name="JumexHeading1">[Document title]</text:p>
+      <text:p text:style-name="JumexRule">$ contact — [reference / date] · STATUS: DRAFT</text:p>
+      <text:p>Body copy starts here. Inter 11pt on light ground; Space Grotesk for headings; JetBrains Mono for labels and status lines. Keep body measure comfortable and write in the terminal voice for labels only — sentence case for sentences.</text:p>
+      <text:p text:style-name="JumexHeading2">Section heading</text:p>
+      <text:p>Second section body. Signal accents: cyan #00d9ff for links and rules, green #00ff88 for live state. Dark ink #0a0a0f is the brand ground — used here in the banner and header, never as body-text colour on white.</text:p>
+      <text:p text:style-name="JumexMono">02 NODES / 08 AGENTS / 0 CLOUD · NO TRACKING. NO COOKIES. NO CLOUD.</text:p>
+    </office:text>
+  </office:body>
+</office:document>
